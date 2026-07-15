@@ -30,6 +30,8 @@ def _write_core_state(
     with_tddft_results: bool = False,
     tddft_energy_shift: float = 0.0,
     tddft_warning: bool = False,
+    with_frequency_results: bool = False,
+    frequency_shift: float = 0.0,
 ) -> None:
     h5py = pytest.importorskip("h5py")
     with h5py.File(path, "w") as h5:
@@ -184,6 +186,27 @@ def _write_core_state(
             states.create_dataset("ova", data=[0.70, 0.80, 0.65])
             states.attrs["unit_energy"] = "eV"
             states.attrs["unit_wavelength"] = "nm"
+        if with_frequency_results:
+            frequency = h5.require_group("results/frequency")
+            frequency.create_dataset("n_atoms", data=3)
+            frequency.create_dataset("n_modes", data=3)
+            frequency.create_dataset("imaginary_count", data=0)
+            frequency.create_dataset("converged", data=1)
+            frequency.create_dataset("has_ir", data=1)
+            frequency.create_dataset("has_raman", data=0)
+            frequency.create_dataset(
+                "frequencies_cm1",
+                data=[
+                    2041.9586 + frequency_shift,
+                    4495.2429 + frequency_shift,
+                    4797.9803 + frequency_shift,
+                ],
+            )
+            frequency.create_dataset("reduced_masses_amu", data=[1.0809, 1.0457, 1.0812])
+            frequency.create_dataset("force_constants_mdyn_angstrom", data=[2.6553, 12.4496, 14.6653])
+            frequency.create_dataset("ir_intensities_km_mol", data=[11.4333, 37.3779, 19.9235])
+            frequency.attrs["schema_version"] = "BDFFrequencyResult-v1.0"
+            frequency.attrs["producer_module"] = "unimovib"
 
 
 def _encoded_labels(symbols: list[str]) -> list[int]:
@@ -305,6 +328,54 @@ def test_read_hdf5_only_tddft_roots(tmp_path):
     assert tddft["excited_states"][0]["quality"] == "normal"
     assert result.field_sources["results.tddft.states"] == "hdf5"
     assert result.field_sources["results.tddft.n_roots_found"] == "hdf5"
+
+
+def test_read_hdf5_only_frequency_results(tmp_path):
+    hdf5 = tmp_path / "freq.bdfh5"
+    _write_core_state(hdf5, with_frequency_results=True)
+
+    result = BDFOutputParser().read(hdf5_path=hdf5)
+
+    frequency = result.results["frequency"]
+    assert frequency["frequencies"][0] == pytest.approx(2041.9586)
+    assert frequency["reduced_masses"][1] == pytest.approx(1.0457)
+    assert frequency["force_constants"][2] == pytest.approx(14.6653)
+    assert frequency["ir_intensities"][0] == pytest.approx(11.4333)
+    assert frequency["n_modes"] == 3
+    assert frequency["n_imaginary"] == 0
+    assert frequency["is_stable"] is True
+    assert frequency["attrs"]["producer_module"] == "unimovib"
+    assert result.quality["n_imaginary_frequencies"] == 0
+    assert result.quality["frequency_stable"] is True
+    assert result.field_sources["results.frequency.frequencies"] == "hdf5"
+    assert result.field_sources["quality.n_imaginary_frequencies"] == "hdf5"
+
+
+def test_read_prefers_hdf5_frequency_over_output_and_warns(tmp_path):
+    out = tmp_path / "freq.out"
+    out.write_text(
+        """
+ Results of vibrations:
+
+ Normal frequencies (cm^-1), reduced masses (AMU), force constants (mDyn/A), IR intensities (km/mol)
+
+                                                   1                                 2                                 3
+     Frequencies                           2041.9586                         4495.2429                         4797.9803
+ Congratulations! BDF normal termination
+""",
+        encoding="utf-8",
+    )
+    hdf5 = tmp_path / "freq.bdfh5"
+    _write_core_state(hdf5, with_frequency_results=True, frequency_shift=0.01)
+
+    result = BDFOutputParser().read(out_path=out, hdf5_path=hdf5)
+
+    assert result.results["frequency"]["frequencies"][0] == pytest.approx(2041.9686)
+    assert result.field_sources["results.frequency.frequencies"] == "hdf5"
+    warnings = [w for w in result.consistency_warnings if w.field == "results.frequency.frequencies[1]"]
+    assert warnings
+    assert warnings[0].hdf5_value == pytest.approx(2041.9686)
+    assert warnings[0].output_value == pytest.approx(2041.9586)
 
 
 def test_read_hdf5_tddft_warning_flows_to_quality_and_diagnostics(tmp_path):

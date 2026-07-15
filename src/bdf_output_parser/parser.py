@@ -145,6 +145,7 @@ class BDFOutputParser:
         core_summary = self._read_core_state(hdf5_path)
         hdf5_scf_result = self._extract_hdf5_scf_result(core_summary)
         hdf5_opt_result = self._extract_hdf5_opt_result(core_summary)
+        hdf5_frequency_result = self._extract_hdf5_frequency_result(core_summary)
         hdf5_tddft_result = self._extract_hdf5_tddft_result(core_summary)
 
         parse_status = self._unified_parse_status(parse_result, out_path)
@@ -173,6 +174,7 @@ class BDFOutputParser:
             output_run_status=output_run_status,
             parse_result=parse_result,
             hdf5_scf_result=hdf5_scf_result,
+            hdf5_frequency_result=hdf5_frequency_result,
             hdf5_tddft_result=hdf5_tddft_result,
         )
         result_status = self._unified_result_status(
@@ -189,6 +191,7 @@ class BDFOutputParser:
             restart,
             hdf5_scf_result,
             hdf5_opt_result,
+            hdf5_frequency_result,
             hdf5_tddft_result,
         )
         raw_refs = self._build_raw_refs(out_path, out_tmp_path, hdf5_path)
@@ -196,6 +199,7 @@ class BDFOutputParser:
             parse_result,
             hdf5_scf_result,
             hdf5_opt_result,
+            hdf5_frequency_result,
             hdf5_tddft_result,
         )
 
@@ -218,6 +222,7 @@ class BDFOutputParser:
                 parse_result,
                 diagnostics,
                 consistency_warnings,
+                hdf5_frequency_result,
                 hdf5_tddft_result,
             ),
             field_sources=field_sources,
@@ -328,6 +333,7 @@ class BDFOutputParser:
         parse_result: BDFParseResult | None,
         hdf5_scf_result: dict[str, Any] | None = None,
         hdf5_opt_result: dict[str, Any] | None = None,
+        hdf5_frequency_result: dict[str, Any] | None = None,
         hdf5_tddft_result: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         if parse_result is None:
@@ -391,6 +397,39 @@ class BDFOutputParser:
 
             if isinstance(hdf5_optimization, dict) and hdf5_optimization:
                 optimization.update(hdf5_optimization)
+
+        if hdf5_frequency_result:
+            frequency = results.setdefault("frequency", {})
+            if hdf5_frequency_result.get("frequencies_cm1") is not None:
+                frequency["frequencies"] = hdf5_frequency_result["frequencies_cm1"]
+            if hdf5_frequency_result.get("ir_intensities_km_mol") is not None:
+                frequency["ir_intensities"] = hdf5_frequency_result["ir_intensities_km_mol"]
+            if hdf5_frequency_result.get("reduced_masses_amu") is not None:
+                frequency["reduced_masses"] = hdf5_frequency_result["reduced_masses_amu"]
+            if hdf5_frequency_result.get("force_constants_mdyn_angstrom") is not None:
+                frequency["force_constants"] = hdf5_frequency_result["force_constants_mdyn_angstrom"]
+            for key in (
+                "n_atoms",
+                "n_modes",
+                "imaginary_count",
+                "converged",
+                "has_ir",
+                "has_raman",
+                "raman_activities_a4_amu",
+                "depolarization_ratios",
+                "normal_modes_cartesian",
+                "atomic_numbers",
+                "coordinates_bohr",
+                "attrs",
+            ):
+                if hdf5_frequency_result.get(key) is not None:
+                    frequency[key] = hdf5_frequency_result[key]
+            frequencies = frequency.get("frequencies") or []
+            if frequencies:
+                imaginary = [value for value in frequencies if value < 0]
+                frequency["imaginary_frequencies"] = imaginary
+                frequency["n_imaginary"] = int(hdf5_frequency_result.get("imaginary_count", len(imaginary)))
+                frequency["is_stable"] = frequency["n_imaginary"] == 0
 
         if hdf5_tddft_result:
             tddft = results.setdefault("tddft", {})
@@ -597,6 +636,7 @@ class BDFOutputParser:
         restart: dict[str, Any],
         hdf5_scf_result: dict[str, Any] | None = None,
         hdf5_opt_result: dict[str, Any] | None = None,
+        hdf5_frequency_result: dict[str, Any] | None = None,
         hdf5_tddft_result: dict[str, Any] | None = None,
     ) -> dict[str, str]:
         sources = {}
@@ -658,6 +698,11 @@ class BDFOutputParser:
                     sources["results.optimization.converged"] = "hdf5"
                 if optimization.get("n_steps") is not None:
                     sources["results.optimization.n_steps"] = "hdf5"
+        if hdf5_frequency_result:
+            if hdf5_frequency_result.get("frequencies_cm1") is not None:
+                sources["results.frequency.frequencies"] = "hdf5"
+            if hdf5_frequency_result.get("imaginary_count") is not None:
+                sources["quality.n_imaginary_frequencies"] = "hdf5"
         if hdf5_tddft_result:
             if hdf5_tddft_result.get("states"):
                 sources["results.tddft.states"] = "hdf5"
@@ -699,6 +744,7 @@ class BDFOutputParser:
         output_run_status: UnifiedRunStatus | None,
         parse_result: BDFParseResult | None,
         hdf5_scf_result: dict[str, Any] | None = None,
+        hdf5_frequency_result: dict[str, Any] | None = None,
         hdf5_tddft_result: dict[str, Any] | None = None,
     ) -> list[ConsistencyWarning]:
         warnings = []
@@ -751,6 +797,64 @@ class BDFOutputParser:
                     hdf5_tddft_result,
                 )
             )
+        if parse_result and hdf5_frequency_result:
+            warnings.extend(
+                BDFOutputParser._build_frequency_consistency_warnings(
+                    parse_result,
+                    hdf5_frequency_result,
+                )
+            )
+        return warnings
+
+    @staticmethod
+    def _build_frequency_consistency_warnings(
+        parse_result: BDFParseResult,
+        hdf5_frequency_result: dict[str, Any],
+    ) -> list[ConsistencyWarning]:
+        warnings: list[ConsistencyWarning] = []
+        output_freqs = parse_result.frequencies.frequencies
+        hdf5_freqs = hdf5_frequency_result.get("frequencies_cm1") or []
+        if not output_freqs or not hdf5_freqs:
+            return warnings
+
+        if len(output_freqs) != len(hdf5_freqs):
+            warnings.append(
+                ConsistencyWarning(
+                    field="results.frequency.frequencies",
+                    hdf5_value=len(hdf5_freqs),
+                    output_value=len(output_freqs),
+                    severity="warning",
+                    message="HDF5 frequency count and output-derived frequency count disagree.",
+                )
+            )
+
+        for idx, (output_freq, hdf5_freq) in enumerate(zip(output_freqs, hdf5_freqs), start=1):
+            if abs(float(hdf5_freq) - output_freq) > 1e-3:
+                warnings.append(
+                    ConsistencyWarning(
+                        field=f"results.frequency.frequencies[{idx}]",
+                        hdf5_value=float(hdf5_freq),
+                        output_value=output_freq,
+                        tolerance=1e-3,
+                        severity="warning",
+                        message="HDF5 frequency and output-derived frequency disagree.",
+                    )
+                )
+                break
+
+        output_imaginary = parse_result.frequencies.n_imaginary
+        hdf5_imaginary = hdf5_frequency_result.get("imaginary_count")
+        if hdf5_imaginary is not None and int(hdf5_imaginary) != output_imaginary:
+            warnings.append(
+                ConsistencyWarning(
+                    field="quality.n_imaginary_frequencies",
+                    hdf5_value=int(hdf5_imaginary),
+                    output_value=output_imaginary,
+                    severity="warning",
+                    message="HDF5 imaginary-frequency count and output-derived count disagree.",
+                )
+            )
+
         return warnings
 
     @staticmethod
@@ -857,6 +961,16 @@ class BDFOutputParser:
         return result or None
 
     @staticmethod
+    def _extract_hdf5_frequency_result(core_summary: dict[str, Any] | None) -> dict[str, Any] | None:
+        if not core_summary or not core_summary.get("available"):
+            return None
+        hdf5_results = core_summary.get("results") or {}
+        if not isinstance(hdf5_results, dict):
+            return None
+        frequency = hdf5_results.get("frequency") or {}
+        return frequency if isinstance(frequency, dict) and frequency else None
+
+    @staticmethod
     def _extract_hdf5_tddft_result(core_summary: dict[str, Any] | None) -> dict[str, Any] | None:
         if not core_summary or not core_summary.get("available"):
             return None
@@ -871,6 +985,7 @@ class BDFOutputParser:
         parse_result: BDFParseResult | None,
         diagnostics: dict[str, Any],
         consistency_warnings: list[ConsistencyWarning],
+        hdf5_frequency_result: dict[str, Any] | None = None,
         hdf5_tddft_result: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         quality = {
@@ -880,6 +995,12 @@ class BDFOutputParser:
         if parse_result:
             quality["n_imaginary_frequencies"] = parse_result.frequencies.n_imaginary
             quality["frequency_stable"] = parse_result.frequencies.is_stable
+        if hdf5_frequency_result:
+            if hdf5_frequency_result.get("imaginary_count") is not None:
+                quality["n_imaginary_frequencies"] = int(hdf5_frequency_result["imaginary_count"])
+                quality["frequency_stable"] = quality["n_imaginary_frequencies"] == 0
+            if hdf5_frequency_result.get("n_modes") is not None:
+                quality["frequency_n_modes"] = int(hdf5_frequency_result["n_modes"])
         if hdf5_tddft_result:
             imaginary = hdf5_tddft_result.get("imaginary_complex_count") or 0
             negative = hdf5_tddft_result.get("negative_excitation_count") or 0

@@ -263,6 +263,10 @@ class BDFCoreStateInspector:
         if optimization:
             result["optimization"] = optimization
 
+        frequency = self._read_frequency_result(h5, base)
+        if frequency:
+            result["frequency"] = frequency
+
         tddft = self._read_tddft_result(h5, base)
         if tddft:
             result["tddft"] = tddft
@@ -385,6 +389,54 @@ class BDFCoreStateInspector:
             result["optimizer"] = attrs.get("optimizer")
         if attrs.get("source") is not None:
             result["source"] = attrs.get("source")
+        if attrs:
+            result["attrs"] = attrs
+        return result
+
+    def _read_frequency_result(self, h5, base: str) -> dict:
+        freq_path = f"{base}/frequency"
+        if freq_path not in h5 or _is_dataset(h5[freq_path]):
+            return {}
+
+        attrs = _attrs_to_dict(h5[freq_path])
+        result: dict = {}
+
+        scalar_ints = {
+            "n_atoms": "n_atoms",
+            "n_modes": "n_modes",
+            "imaginary_count": "imaginary_count",
+            "converged": "converged",
+            "has_ir": "has_ir",
+            "has_raman": "has_raman",
+        }
+        for h5_name, out_name in scalar_ints.items():
+            value = _scalar(h5, f"{freq_path}/{h5_name}", None)
+            if value is None:
+                continue
+            if out_name in {"converged", "has_ir", "has_raman"}:
+                result[out_name] = bool(value)
+            else:
+                result[out_name] = int(value)
+
+        arrays = {
+            "frequencies_cm1": "frequencies_cm1",
+            "reduced_masses_amu": "reduced_masses_amu",
+            "force_constants_mdyn_angstrom": "force_constants_mdyn_angstrom",
+            "ir_intensities_km_mol": "ir_intensities_km_mol",
+            "raman_activities_a4_amu": "raman_activities_a4_amu",
+            "depolarization_ratios": "depolarization_ratios",
+            "atomic_numbers": "atomic_numbers",
+            "coordinates_bohr": "coordinates_bohr",
+        }
+        for h5_name, out_name in arrays.items():
+            values = _dataset_list(h5, f"{freq_path}/{h5_name}")
+            if values is not None:
+                result[out_name] = [float(value) for value in values]
+
+        normal_modes = _dataset_list(h5, f"{freq_path}/modes/normal_modes_cartesian")
+        if normal_modes is not None:
+            result["normal_modes_cartesian"] = [float(value) for value in normal_modes]
+
         if attrs:
             result["attrs"] = attrs
         return result
