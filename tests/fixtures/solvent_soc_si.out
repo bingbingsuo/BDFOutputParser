@@ -1,0 +1,87 @@
+# Unmodified numeric SOC-SI excerpt from an existing solvent regression; see README.md.
+ [tddft_soc_diag]
+
+ [tddft_soc_prt]: Print diagonalization results
+
+  Totol No. of States:    12  Print:    12
+
+  No.     1    w=      1.4821 eV
+       Spin: |S+,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.6476  Per: 41.9%
+       Spin: |S+,3>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr= -0.0000  Ci=  0.6476  Per: 41.9%
+       Spin: |S+,2>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr=  0.0000  Ci= -0.4012  Per: 16.1%
+     SumPer: 100.0%
+
+  No.     2    w=      1.4821 eV
+       Spin: |So,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr=  0.0000  Ci= -0.4012  Per: 16.1%
+       Spin: |S+,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.6476  Per: 41.9%
+       Spin: |S+,3>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.6476  Per: 41.9%
+     SumPer: 100.0%
+
+  No.     3    w=      1.4821 eV
+       Spin: |So,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0201  Ci=  0.9155  Per: 83.8%
+       Spin: |S+,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.0070  Ci= -0.2839  Per:  8.1%
+       Spin: |S+,3>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.0055  Ci= -0.2839  Per:  8.1%
+     SumPer: 100.0%
+
+  No.     4    w=      1.4821 eV
+       Spin: |S+,2>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr= -0.9149  Ci= -0.0511  Per: 84.0%
+       Spin: |S+,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr=  0.2826  Ci=  0.0150  Per:  8.0%
+       Spin: |S+,3>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.2825  Ci= -0.0165  Per:  8.0%
+     SumPer: 100.0%
+
+  No.     5    w=      1.5056 eV
+       Spin: |So,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.0000  Ci=  0.9159  Per: 83.9%
+       Spin: |S+,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.2838  Per:  8.1%
+       Spin: |S+,3>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.2838  Per:  8.1%
+     SumPer: 100.0%
+
+  No.     6    w=      1.5056 eV
+       Spin: |S+,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr= -0.0000  Ci=  0.2838  Per:  8.1%
+       Spin: |S+,3>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.0000  Ci= -0.2838  Per:  8.1%
+       Spin: |S+,2>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr=  0.0000  Ci= -0.9159  Per: 83.9%
+     SumPer: 100.0%
+
+  No.     7    w=      1.5056 eV
+       Spin: |So,1>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr= -0.0659  Ci=  0.3963  Per: 16.1%
+       Spin: |S+,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.1074  Ci=  0.6385  Per: 41.9%
+       Spin: |S+,3>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.1049  Ci=  0.6390  Per: 41.9%
+     SumPer: 100.0%
+
+  No.     8    w=      1.5056 eV
+       Spin: |S+,2>    1-th Spatial:   A;  OmegaSF=      1.4859eV  Cr=  0.4003  Ci=  0.0045  Per: 16.0%
+       Spin: |S+,1>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr=  0.6479  Ci=  0.0085  Per: 42.0%
+       Spin: |S+,3>    2-th Spatial:   A;  OmegaSF=      1.5019eV  Cr= -0.6479  Ci= -0.0059  Per: 42.0%
+     SumPer: 100.0%
+
+  No.     9    w=      1.9876 eV
+       Spin: |S+,3>    3-th Spatial:   A;  OmegaSF=      1.9874eV  Cr=  0.9998  Ci=  0.0000  Per:100.0%
+     SumPer: 100.0%
+
+  No.    10    w=      1.9876 eV
+       Spin: |S+,1>    3-th Spatial:   A;  OmegaSF=      1.9874eV  Cr=  0.9998  Ci=  0.0000  Per:100.0%
+     SumPer: 100.0%
+
+  No.    11    w=      1.9876 eV
+       Spin: |S+,2>    3-th Spatial:   A;  OmegaSF=      1.9874eV  Cr= -0.9994  Ci=  0.0294  Per:100.0%
+     SumPer: 100.0%
+
+  No.    12    w=      2.1413 eV
+       Spin: |So,1>    3-th Spatial:   A;  OmegaSF=      2.1412eV  Cr=  0.0711  Ci= -0.9974  Per:100.0%
+     SumPer: 100.0%
+
+ *** List of SOC-SI results ***
+
+  No.      ExEnergies            Dominant Excitations         Esf        dE      Eex(eV)     (cm^-1)
+
+    1       1.4821 eV    41.9%  Spin: |S+,1>    1-th    A    1.4859   -0.0039    0.0000         0.00
+    2       1.4821 eV    41.9%  Spin: |S+,3>    1-th    A    1.4859   -0.0039    0.0000         0.02
+    3       1.4821 eV    83.8%  Spin: |So,1>    1-th    A    1.4859   -0.0039    0.0000         0.21
+    4       1.4821 eV    84.0%  Spin: |S+,2>    1-th    A    1.4859   -0.0038    0.0001         0.53
+    5       1.5056 eV    83.9%  Spin: |So,1>    2-th    A    1.5019    0.0037    0.0235       189.67
+    6       1.5056 eV    83.9%  Spin: |S+,2>    2-th    A    1.5019    0.0037    0.0235       189.68
+    7       1.5056 eV    41.9%  Spin: |S+,3>    2-th    A    1.5019    0.0037    0.0235       189.71
+    8       1.5056 eV    42.0%  Spin: |S+,1>    2-th    A    1.5019    0.0037    0.0235       189.78
+    9       1.9876 eV   100.0%  Spin: |S+,3>    3-th    A    1.9874    0.0002    0.5055      4077.12
+   10       1.9876 eV   100.0%  Spin: |S+,1>    3-th    A    1.9874    0.0002    0.5055      4077.12
+   11       1.9876 eV   100.0%  Spin: |S+,2>    3-th    A    1.9874    0.0002    0.5055      4077.12
+   12       2.1413 eV   100.0%  Spin: |So,1>    3-th    A    2.1412    0.0001    0.6593      5317.43

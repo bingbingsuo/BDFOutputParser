@@ -1,0 +1,101 @@
+# Sanitized excerpts from a real imp20214 run; see README.md for provenance.
+
+|---------------------------------------------------------------------|
+$compass
+title
+parser solvent contract water absorption
+basis
+sto-3g
+Geometry
+O 0.000000 0.000000 0.000000
+H 0.000000 0.757000 0.587000
+H 0.000000 -0.757000 0.587000
+End Geometry
+nosymm
+$end
+$xuanyuan
+$end
+$scf
+rks
+dft
+b3lyp
+charge
+0
+spin
+1
+solvent
+h2o
+solmodel
+iefpcm
+$end
+$tddft
+nroots
+3
+solneqlr
+iprt
+3
+ *Initializing informations for solvent effect...
+  Method: IEFPCM
+  Solvent: WATER
+  Dielectric constant:    78.3553000000000
+  Optical dielectric constant:    1.77635584000000
+  Method of tessellation: SWIG
+  Type of Radius: Default
+ [TDDFT algorithm]
+  AOTDDFT
+  AOKXC
+  Direct Grid
+ Fragtomole calculation:  0
+
+  Implicit solvent calculation used in SCF. Init parameters in solvent calculation!
+
+ *Load data for solvent effect from chkfil.
+
+
+  Numerical Grid Generated SUCCESSFULLY!
+ Total and symmetry independent Grid Number:      8960      8828
+ Gridinfo: Npoints/Nmax/NpointsU =      8960     8960     8960
+  TDDFT EX-CO/Coul Matrix Numerical Integration Initialization done.
+
+  Initialize Informations for PCM Linear Response Term...
+ Timing for TDDFT-ZY-NI-INIT:       0.080 S      0.010 S      0.110 S
+
+ Number of frozen orbitals of each irrep:
+  1    A  Occ:      0  Vir:      0
+ No.     1    w=     11.8857 eV      -74.842672 a.u.  f=    0.0025   D<Pab>= 0.0000   Ova= 0.4648
+      CV(0):    A(   5 )->   A(   6 )  c_i: -1.0000  Per:100.0%  IPA:    13.805 eV  Oai: 0.4648
+
+ No.     2    w=     14.1161 eV      -74.760707 a.u.  f=    0.0000   D<Pab>= 0.0000   Ova= 0.4492
+      CV(0):    A(   5 )->   A(   7 )  c_i: -1.0000  Per:100.0%  IPA:    16.902 eV  Oai: 0.4492
+
+ No.     3    w=     14.7263 eV      -74.738283 a.u.  f=    0.0639   D<Pab>= 0.0000   Ova= 0.6715
+      CV(0):    A(   3 )->   A(   7 )  c_i:  0.2348  Per:  5.5%  IPA:    24.952 eV  Oai: 0.8988
+      CV(0):    A(   4 )->   A(   6 )  c_i:  0.9690  Per: 93.9%  IPA:    16.203 eV  Oai: 0.6575
+
+ *** List of excitations ***
+
+  Ground-state spatial symmetry:   A
+  Ground-state spin: Si=  0.0000
+
+  Spin change: isf=  0
+  D<S^2>_pure=  2.0000 for excited state (Sf=Si+1)
+  D<S^2>_pure=  0.0000 for excited state (Sf=Si)
+
+  Imaginary/complex excitation energies :   0 states
+  Reversed sign excitation energies :   0 states
+
+  No. Pair   ExSym   ExEnergies     Wavelengths      f     D<S^2>          Dominant Excitations             IPA   Ova     En-E1
+
+    1   A    2   A   11.8857 eV        104.31 nm   0.0025   0.0000 100.0%  CV(0):   A(   5 )->   A(   6 )  13.805 0.465    0.0000
+    2   A    3   A   14.1161 eV         87.83 nm   0.0000   0.0000 100.0%  CV(0):   A(   5 )->   A(   7 )  16.902 0.449    2.2304
+    3   A    4   A   14.7263 eV         84.19 nm   0.0639   0.0000  93.9%  CV(0):   A(   4 )->   A(   6 )  16.203 0.671    2.8406
+
+ *** Ground to excited state Transition electric dipole moments (Au) ***
+    State          X           Y           Z          Osc.
+       1       0.0926      -0.0000      -0.0000       0.0025       0.0025
+       2       0.0000       0.0000      -0.0000       0.0000       0.0000
+       3      -0.0000      -0.0000      -0.4208       0.0639       0.0639
+
+
+    ---------------------------------------------
+Congratulations! BDF normal termination

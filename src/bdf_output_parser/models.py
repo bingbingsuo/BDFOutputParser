@@ -3,7 +3,7 @@ BDF Output Parser — Pydantic v2 数据模型
 
 所有字段 Optional + None 默认，因为不同计算类型只产出部分字段。
 原子字段名统一为 "element"。
-所有能量单位 Hartree（BDF 原生）。
+总能量单位 Hartree；激发能等光谱量按字段注明单位。
 """
 
 from __future__ import annotations
@@ -135,13 +135,31 @@ class CVTransition(BaseModel):
     oai: Optional[float] = None     # 轨道对重叠积分
 
 
+class ExcitedStateFieldSource(BaseModel):
+    """激发态字段的原文来源及适用范围。"""
+    unit: str
+    section: str
+    line_number: int
+    pattern: str
+    raw_line: str
+    task_types: list[Literal["absorption", "fluorescence", "ecd"]] = [
+        "absorption", "fluorescence", "ecd",
+    ]
+    source_file: Optional[str] = None
+    note: Optional[str] = None
+
+
 class ExcitedState(BaseModel):
     """单个 TDDFT 激发态"""
     index: int
     symmetry: Optional[str] = None
     energy_ev: float
     wavelength_nm: float
-    oscillator_strength: float
+    oscillator_strength: Optional[float] = None
+    Te: Optional[float] = Field(default=None, description="垂直跃迁能，eV；不是绝热能隙")
+    omega: Optional[float] = Field(default=None, description="原文 w= 跃迁量；单位见 field_sources")
+    soc_splitting: Optional[float] = Field(default=None, description="SOC-SI 相对最低 SOC 根的分裂，cm^-1")
+    field_sources: dict[str, ExcitedStateFieldSource] = Field(default_factory=dict)
     delta_s2: Optional[float] = None
     dominant_transition: Optional[str] = None
     total_energy_au: Optional[float] = None   # 激发态总能量 (a.u.)
@@ -157,6 +175,7 @@ class TDDFTBlock(BaseModel):
     itda: Optional[int] = None
     tda: bool = False
     method: Optional[str] = None
+    spectrum_type: Literal["spin_free", "soc_si"] = "spin_free"
     states: list[ExcitedState] = []
 
 

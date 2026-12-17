@@ -186,6 +186,18 @@ TDDFT_HEADER = re.compile(
 TDDFT_ISF = re.compile(r'isf\s*=?\s*([+-]?\d+)', re.IGNORECASE)
 TDDFT_IALDA = re.compile(r'ialda\s*=?\s*([+-]?\d+)', re.IGNORECASE)
 TDDFT_ITDA = re.compile(r'itda\s*=?\s*(\d+)', re.IGNORECASE)
+TDDFT_MODULE_START = re.compile(r'^.*Start running module\s+tddft\s*$', re.IGNORECASE | re.MULTILINE)
+TDDFT_SOC_SECTION = re.compile(r'\*+\s*List of SOC-SI results\s*\*+', re.IGNORECASE)
+TDDFT_SOC_HEADER = re.compile(r'^\s*No\.\s+(?:ExSym\s+)?ExEnergies[^\n]*$', re.MULTILINE)
+_TDDFT_FLOAT = r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][-+]?\d+)?'
+TDDFT_OSCILLATOR = re.compile(rf'\bf=\s*({_TDDFT_FLOAT})(?=\s|$)', re.IGNORECASE)
+TDDFT_SOC_ROW = re.compile(
+    rf'^\s*(?P<index>\d+)\s+(?:\d+\s+(?P<symmetry>\S+)\s+)?'
+    rf'(?P<energy>{_TDDFT_FLOAT})\s+eV\s+.+?\s+'
+    rf'{_TDDFT_FLOAT}\s+{_TDDFT_FLOAT}\s+{_TDDFT_FLOAT}'
+    rf'(?:\s+(?P<splitting>{_TDDFT_FLOAT}))?\s*$',
+    re.IGNORECASE,
+)
 
 # =============================================================================
 # Optimization
@@ -242,8 +254,10 @@ THERMO_E_GIBBS = re.compile(rf'Electronic\s+\+\s+Gibbs\s*=\s*({_FLOAT})', re.IGN
 
 # Detailed TDDFT format: "No. 1 w= 14.5119 eV -74.741795 a.u. f=0.0638 D<Pab>=0.0000 Ova=0.6733"
 TDDFT_DETAIL_LINE = re.compile(
-    r'No\.\s+(\d+)\s+w=\s+([-\d.]+)\s+eV\s+([-\d.]+)\s+a\.u\.\s+f=\s+([-\d.]+)'
-    r'(?:\s+D<Pab>=\s*([-\d.]+))?(?:\s+Ova=\s*([-\d.]+))?',
+    rf'No\.\s+(\d+)\s+w=\s*({_TDDFT_FLOAT})\s+eV'
+    rf'(?:\s+({_TDDFT_FLOAT})\s+a\.u\.)?'
+    rf'(?:\s+f=\s*({_TDDFT_FLOAT}))?'
+    rf'(?:\s+D<Pab>=\s*({_TDDFT_FLOAT}))?(?:\s+Ova=\s*({_TDDFT_FLOAT}))?',
     re.IGNORECASE,
 )
 

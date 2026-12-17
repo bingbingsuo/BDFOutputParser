@@ -19,6 +19,7 @@ from .models import (
     ConsistencyWarning,
     EnergyData,
     ExcitedState,
+    ExcitedStateFieldSource,
     FrequencyData,
     GeometryData,
     IrrepSAO,
@@ -120,7 +121,14 @@ class BDFOutputParser:
         content = p.read_text(encoding="utf-8", errors="ignore")
         result = self.parse(content)
         result.source_file = str(path)
+        self._set_excited_state_source_file(result, str(path))
         return result
+
+    @staticmethod
+    def _set_excited_state_source_file(result: BDFParseResult, path: str) -> None:
+        for state in result.excited_states:
+            for source in state.field_sources.values():
+                source.source_file = path
 
     def read(
         self,
@@ -142,6 +150,8 @@ class BDFOutputParser:
         output_text = self._read_optional_text(out_path)
         out_tmp_text = self._read_optional_text(out_tmp_path)
         parse_result = self.parse(output_text) if output_text is not None else None
+        if parse_result is not None and out_path is not None:
+            self._set_excited_state_source_file(parse_result, str(out_path))
         core_summary = self._read_core_state(hdf5_path)
         hdf5_scf_result = self._extract_hdf5_scf_result(core_summary)
         hdf5_opt_result = self._extract_hdf5_opt_result(core_summary)
@@ -348,11 +358,11 @@ class BDFOutputParser:
                 "thermochemistry": parse_result.thermochemistry.model_dump(mode="json"),
                 "tddft": {
                     "blocks": [
-                        block.model_dump(mode="json")
+                        block.model_dump(mode="json", exclude_none=True)
                         for block in parse_result.tddft_blocks
                     ],
                     "excited_states": [
-                        state.model_dump(mode="json")
+                        state.model_dump(mode="json", exclude_none=True)
                         for state in parse_result.excited_states
                     ],
                 },
@@ -1284,14 +1294,38 @@ class BDFOutputParser:
     # =========================================================================
 
     def _extract_tddft(self, content: str) -> list[TDDFTBlock]:
+        module_matches = list(P.TDDFT_MODULE_START.finditer(content))
+        if not module_matches:
+            return self._extract_tddft_section(content)
+
+        blocks: list[TDDFTBlock] = []
+        for position, match in enumerate(module_matches):
+            end = module_matches[position + 1].start() if position + 1 < len(module_matches) else len(content)
+            blocks.extend(self._extract_tddft_section(
+                content[match.start():end], content.count("\n", 0, match.start()),
+            ))
+        self._sort_tddft_blocks([block for block in blocks if block.spectrum_type == "spin_free"])
+        return blocks
+
+    def _extract_tddft_section(self, content: str, line_offset: int = 0) -> list[TDDFTBlock]:
+        soc_section = P.TDDFT_SOC_SECTION.search(content)
+        if soc_section:
+            states = self._parse_tddft_soc_format(content, line_offset)
+            return [TDDFTBlock(spectrum_type="soc_si", states=states)] if states else []
+
         # 详细格式优先: "No. 1 w= ... a.u. f= ... Ova= ..."
-        detail_states = self._parse_tddft_detail_format(content)
+        detail_states = self._parse_tddft_detail_format(content, line_offset)
         if detail_states:
             self._sort_and_label(detail_states)
-            return [TDDFTBlock(states=detail_states)]
+            return [TDDFTBlock(
+                isf=self._find_int_before(content, len(content), P.TDDFT_ISF),
+                ialda=self._find_int_before(content, len(content), P.TDDFT_IALDA),
+                itda=self._find_int_before(content, len(content), P.TDDFT_ITDA),
+                states=detail_states,
+            )]
 
         # 备选格式: "No.  1   w=  9.8445 eV ... f=  0.0906"
-        alt_states = self._parse_tddft_alt_format(content)
+        alt_states = self._parse_tddft_alt_format(content, line_offset)
         if alt_states:
             self._sort_and_label(alt_states)
             return [TDDFTBlock(states=alt_states)]
@@ -1300,7 +1334,7 @@ class BDFOutputParser:
         if not spin_matches:
             # fallback: 检查是否有 TDDFT header
             if P.TDDFT_HEADER.search(content):
-                states = self._parse_excited_states_block(content)
+                states = self._parse_excited_states_block(content, line_offset)
                 if states:
                     self._sort_and_label(states)
                     return [TDDFTBlock(states=states)]
@@ -1317,7 +1351,7 @@ class BDFOutputParser:
             ialda = self._find_int_before(content, start, P.TDDFT_IALDA)
             itda = self._find_int_before(content, start, P.TDDFT_ITDA)
 
-            states = self._parse_excited_states_block(block)
+            states = self._parse_excited_states_block(block, line_offset + content.count("\n", 0, start))
             blocks.append(TDDFTBlock(
                 isf=isf,
                 ialda=ialda,
@@ -1367,25 +1401,26 @@ class BDFOutputParser:
         for block in blocks:
             block.states.sort(key=lambda s: s.energy_ev)
 
-    def _parse_excited_states_block(self, block: str) -> list[ExcitedState]:
+    def _parse_excited_states_block(self, block: str, line_offset: int = 0) -> list[ExcitedState]:
         """解析单个 TDDFT 块中的激发态表"""
         states: list[ExcitedState] = []
         header_m = P.TDDFT_HEADER.search(block)
         if not header_m:
             # 尝试备选格式: "No.  1   w=  9.8445 eV  ...  f=  0.0906"
-            states = self._parse_tddft_alt_format(block)
+            states = self._parse_tddft_alt_format(block, line_offset)
             return states
 
         lines = block[header_m.end():].splitlines()
         started = False
-        for line in lines:
+        first_line = line_offset + block.count("\n", 0, header_m.end()) + 1
+        for line_number, line in enumerate(lines, start=first_line):
             if not line.strip() or line.strip().startswith('***'):
                 if started:
                     break
                 continue
             started = True
             parts = line.split()
-            if len(parts) < 9:
+            if len(parts) < 8:
                 continue
             try:
                 idx = int(parts[0])
@@ -1394,10 +1429,10 @@ class BDFOutputParser:
                 symmetry = parts[3]  # ExSym label (e.g. "A1")
                 energy_ev = float(parts[4])
                 wavelength_nm = float(parts[6])
-                osc = float(parts[8])
+                osc = float(parts[8]) if len(parts) > 8 and parts[8] != "-" else None
                 d_s2 = float(parts[9]) if len(parts) > 9 else None
                 dominant = " ".join(parts[10:]).strip() if len(parts) > 10 else None
-                states.append(ExcitedState(
+                state = ExcitedState(
                     index=idx,
                     symmetry=symmetry,
                     energy_ev=energy_ev,
@@ -1405,29 +1440,37 @@ class BDFOutputParser:
                     oscillator_strength=osc,
                     delta_s2=d_s2,
                     dominant_transition=dominant or None,
-                ))
+                )
+                self._set_excited_state_sources(
+                    state, line, line_number, "List of excitations", "TDDFT_HEADER: ExEnergies/eV, f",
+                )
+                states.append(state)
             except (ValueError, IndexError):
                 continue
 
         return states
 
     @staticmethod
-    def _parse_tddft_detail_format(content: str) -> list[ExcitedState]:
+    def _parse_tddft_detail_format(content: str, line_offset: int = 0) -> list[ExcitedState]:
         """详细 TDDFT 格式: 'No. 1 w= ... a.u. f= ... Ova= ...' + CV lines."""
         from .models import CVTransition
         lines = content.splitlines()
         states: list[ExcitedState] = []
         current_state: Optional[ExcitedState] = None
 
-        for line in lines:
+        for line_number, line in enumerate(lines, start=line_offset + 1):
             # Match detailed per-state header
             dm = P.TDDFT_DETAIL_LINE.search(line)
             if dm:
                 try:
                     idx = int(dm.group(1))
-                    energy_ev = float(dm.group(2))
-                    total_au = float(dm.group(3))
-                    osc = float(dm.group(4))
+                    energy_ev = float(dm.group(2).replace("D", "E").replace("d", "e"))
+                    total_au = float(dm.group(3).replace("D", "E").replace("d", "e")) if dm.group(3) else None
+                    oscillator_match = P.TDDFT_OSCILLATOR.search(line)
+                    osc = (
+                        float(oscillator_match.group(1).replace("D", "E").replace("d", "e"))
+                        if oscillator_match else None
+                    )
                     wl = 1239.84193 / energy_ev if energy_ev > 0 else 0.0
                     state = ExcitedState(
                         index=idx,
@@ -1435,8 +1478,12 @@ class BDFOutputParser:
                         wavelength_nm=round(wl, 2),
                         oscillator_strength=osc,
                         total_energy_au=total_au,
-                        ova=float(dm.group(6)) if dm.group(6) else None,
-                        delta_s2=float(dm.group(5)) if dm.group(5) else None,
+                        ova=float(dm.group(6).replace("D", "E").replace("d", "e")) if dm.group(6) else None,
+                        delta_s2=float(dm.group(5).replace("D", "E").replace("d", "e")) if dm.group(5) else None,
+                    )
+                    BDFOutputParser._set_excited_state_sources(
+                        state, line, line_number, "TDDFT per-root results", "TDDFT_DETAIL_LINE: No. <root> w= <eV> [f= <f>]",
+                        has_omega=True,
                     )
                     states.append(state)
                     current_state = state
@@ -1468,24 +1515,80 @@ class BDFOutputParser:
         return states
 
     @staticmethod
-    def _parse_tddft_alt_format(block: str) -> list[ExcitedState]:
-        """备选 TDDFT 格式: 'No.  1   w=  9.8445 eV  ...  f=  0.0906'"""
+    def _set_excited_state_sources(
+        state: ExcitedState,
+        line: str,
+        line_number: int,
+        section: str,
+        pattern: str,
+        has_omega: bool = False,
+    ) -> None:
+        state.Te = state.energy_ev
+        fields = {"Te": "eV"}
+        if state.oscillator_strength is not None:
+            fields["oscillator_strength"] = "dimensionless"
+        if has_omega:
+            state.omega = state.energy_ev
+            fields["omega"] = "eV"
+        for name, unit in fields.items():
+            state.field_sources[name] = ExcitedStateFieldSource(
+                unit=unit, section=section, line_number=line_number, pattern=pattern, raw_line=line,
+                note=(
+                    "Read printed eV directly; wavelength_nm uses 1239.84193 / energy_ev only when nm is absent."
+                    if name == "Te" else
+                    "Printed w= in eV (energy representation), not Hz or a vibrational omega_e."
+                    if name == "omega" else None
+                ),
+            )
+
+    @staticmethod
+    def _parse_tddft_soc_format(content: str, line_offset: int = 0) -> list[ExcitedState]:
+        section_match = P.TDDFT_SOC_SECTION.search(content)
+        if section_match is None:
+            return []
+        header = P.TDDFT_SOC_HEADER.search(content, section_match.end())
+        if header is None:
+            return []
+        detailed = {
+            state.index: state
+            for state in BDFOutputParser._parse_tddft_detail_format(content[:section_match.start()], line_offset)
+        }
         states: list[ExcitedState] = []
-        for m in P.TDDFT_ALT_LINE.finditer(block):
+        first_line = line_offset + content.count("\n", 0, header.end()) + 1
+        for line_number, line in enumerate(content[header.end():].splitlines(), start=first_line):
+            match = P.TDDFT_SOC_ROW.match(line)
+            if match is None:
+                if states:
+                    break
+                continue
             try:
-                idx = int(m.group(1))
-                energy_ev = float(m.group(2))
-                osc = float(m.group(3))
-                wavelength_nm = 1239.84193 / energy_ev if energy_ev > 0 else 0.0
-                states.append(ExcitedState(
-                    index=idx,
-                    energy_ev=energy_ev,
-                    wavelength_nm=round(wavelength_nm, 2),
-                    oscillator_strength=osc,
-                ))
+                index = int(match.group("index"))
+                energy_ev = float(match.group("energy").replace("D", "E").replace("d", "e"))
+                state = detailed.get(index) or ExcitedState(
+                    index=index, energy_ev=energy_ev,
+                    wavelength_nm=round(1239.84193 / energy_ev, 2) if energy_ev > 0 else 0.0,
+                )
+                state.energy_ev = energy_ev
+                state.symmetry = match.group("symmetry")
+                BDFOutputParser._set_excited_state_sources(
+                    state, line, line_number, "List of SOC-SI results", "TDDFT_SOC_ROW: ExEnergies/eV",
+                )
+                if match.group("splitting") is not None and "(cm^-1)" in header.group():
+                    state.soc_splitting = float(match.group("splitting").replace("D", "E").replace("d", "e"))
+                    state.field_sources["soc_splitting"] = ExcitedStateFieldSource(
+                        unit="cm^-1", section="List of SOC-SI results", line_number=line_number,
+                        pattern="TDDFT_SOC_ROW: last (cm^-1) column", raw_line=line,
+                        note="Printed (E_SOC(root) - E_SOC(lowest root)) in cm^-1; not dE=E_SOC-Esf or a SOC matrix element.",
+                    )
+                states.append(state)
             except (ValueError, IndexError):
                 continue
         return states
+
+    @staticmethod
+    def _parse_tddft_alt_format(block: str, line_offset: int = 0) -> list[ExcitedState]:
+        """备选 TDDFT 格式: 'No.  1   w=  9.8445 eV  ...  f=  0.0906'"""
+        return BDFOutputParser._parse_tddft_detail_format(block, line_offset)
 
     # =========================================================================
     # Optimization
