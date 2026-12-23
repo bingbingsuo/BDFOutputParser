@@ -3,6 +3,14 @@ BDF Output Parser — 主解析器
 
 合并 BDFAssistant、BDFExecuteAgent、BDFEasyInput 三套解析器的最优逻辑。
 自动检测 task_type，无需调用方传入。
+
+权威源策略（关键数据权威源治理任务书 v1，路径①交付）：
+  HDF5-first, text-fallback ——
+    1) 已入 HDF5 注册表的关键量：HDF5 为唯一权威；
+    2) HDF5 缺席的量（B 类）：文本通道是**优先级 fallback**，不是调和；
+    3) output 打印永不作数值权威（展示层）；
+    4) HDF5 mirror-write 失败（ierr≠0）必须告警——否则 HDF5-first
+       会静默退化回 text，权威层名存实亡（见 MirrorWriteEvent）。
 """
 
 from __future__ import annotations
@@ -31,6 +39,7 @@ from .models import (
     GeometryData,
     HessianData,
     IrrepSAO,
+    MirrorWriteEvent,
     OptimizationData,
     ParseStatus,
     SAOLine,
@@ -44,6 +53,16 @@ from .models import (
     UnifiedRunStatus,
 )
 from . import patterns as P
+
+# 权威源策略标识（与 BDFUnifiedResult.authority_policy 默认值一致）
+AUTHORITY_POLICY = "hdf5-first-text-fallback"
+
+# HDF5 mirror-write 失败的用户可读告警模板
+_MIRROR_WARNING_TEMPLATE = (
+    "HDF5 mirror write failed: {module} ierr={ierr}"
+    "{quantity_suffix}; affected quantities degrade to text channel "
+    "(HDF5-first fallback, not reconciliation)"
+)
 
 
 class BDFOutputParser:
@@ -72,6 +91,10 @@ class BDFOutputParser:
         task_type = self._detect_task_type(content)
         errors = self._extract_errors(content)
         warnings = self._extract_warnings(content)
+        mirror_write_events = self._extract_mirror_write_events(content)
+        for message in self._mirror_warning_messages(mirror_write_events):
+            if message not in warnings:
+                warnings.append(message)
 
         has_data = False
 
@@ -128,6 +151,7 @@ class BDFOutputParser:
             hessian=hessian,
             warnings=warnings,
             errors=errors,
+            mirror_write_events=mirror_write_events,
         )
 
     def parse_file(self, path: str | Path) -> BDFParseResult:
@@ -534,6 +558,13 @@ class BDFOutputParser:
                 diagnostics["warnings"].append(
                     {"source": "output", "message": warning, "severity": "warning"}
                 )
+            if parse_result.mirror_write_events:
+                # 治理路径①：mirror-write 失败结构化上报——HDF5-first
+                # 静默退化回 text 的显式证据，消费方据此降级信任。
+                diagnostics["mirror_write"] = [
+                    event.model_dump(mode="json", exclude_none=True)
+                    for event in parse_result.mirror_write_events
+                ]
 
         for source, text in (
             ("output", output_text),
@@ -1019,6 +1050,8 @@ class BDFOutputParser:
         quality = {
             "warnings_count": len(diagnostics.get("warnings") or []),
             "consistency_warnings_count": len(consistency_warnings),
+            # 治理路径①：mirror-write 失败计数（0=HDF5-first 未静默退化）
+            "mirror_write_failures": len(diagnostics.get("mirror_write") or []),
         }
         if parse_result:
             quality["n_imaginary_frequencies"] = parse_result.frequencies.n_imaginary
@@ -1780,6 +1813,71 @@ class BDFOutputParser:
                 if line and line not in warnings:
                     warnings.append(line)
         return warnings
+
+    # =========================================================================
+    # HDF5 mirror-write 失败提取（治理路径①交付：ierr≠0 必须告警）
+    # =========================================================================
+
+    @staticmethod
+    def _extract_mirror_write_events(content: str) -> list[MirrorWriteEvent]:
+        """从文本中提取全部 HDF5 mirror-write 失败/跳过行。
+
+        覆盖两种实存形态（fixture 实证）：
+          - run.out.tmp: "BDFH5-EGRAD: mirror write skipped, ierr=1001"
+          - drv.log:     "Warning: UniMoVib failed to write BDF HDF5
+                          frequency results, ierr=1"
+        逐行记录（含 1-based 行号与原文），不去重——重复次数本身是
+        运行审计信息（如 optgrad 6 个优化周期各失败一次）。
+        """
+        events: list[MirrorWriteEvent] = []
+        for line_number, line in enumerate(content.splitlines(), start=1):
+            stripped = line.strip()
+            skip = P.MIRROR_WRITE_SKIP.search(line)
+            if skip:
+                events.append(
+                    MirrorWriteEvent(
+                        module=skip.group("module"),
+                        ierr=int(skip.group("ierr")),
+                        line_number=line_number,
+                        raw_line=stripped,
+                    )
+                )
+                continue
+            fail = P.MIRROR_WRITE_FAIL.search(line)
+            if fail:
+                events.append(
+                    MirrorWriteEvent(
+                        module=fail.group("module"),
+                        ierr=int(fail.group("ierr")),
+                        quantity=fail.group("quantity").strip(),
+                        line_number=line_number,
+                        raw_line=stripped,
+                    )
+                )
+        return events
+
+    @staticmethod
+    def _mirror_warning_messages(
+        events: list[MirrorWriteEvent],
+    ) -> list[str]:
+        """按 (module, ierr, quantity) 去重的用户可读告警。"""
+        messages: list[str] = []
+        seen: set[tuple[str, int, str]] = set()
+        for event in events:
+            key = (event.module, event.ierr, event.quantity or "")
+            if key in seen:
+                continue
+            seen.add(key)
+            messages.append(
+                _MIRROR_WARNING_TEMPLATE.format(
+                    module=event.module,
+                    ierr=event.ierr,
+                    quantity_suffix=(
+                        f" ({event.quantity})" if event.quantity else ""
+                    ),
+                )
+            )
+        return messages
 
     def _extract_errors(self, content: str) -> list[str]:
         errors = []

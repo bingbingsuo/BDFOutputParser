@@ -26,11 +26,13 @@ import pytest
 
 from bdf_output_parser import BDFCoreStateInspector, BDFOutputParser
 from bdf_output_parser.models import ParseStatus
+from bdf_output_parser.tolerance import parse_format_tolerance
 
 from .conftest import WP1_FIXTURES
 
-# 文本通道 Bohr 坐标打印 6 位小数 → 半 ulp 容差（不放宽）
-TEXT_PRINT_TOL = 5e-7
+# 文本通道 Bohr 坐标打印 6 位小数 → 半 ulp 容差（判据随格式走，不放宽；
+# 治理路径①：容差从打印格式推导，不再硬编码——parse_format_tolerance）
+TEXT_PRINT_TOL = parse_format_tolerance("F12.6")
 
 CASES = ("optgrad", "freq")
 

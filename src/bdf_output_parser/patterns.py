@@ -292,6 +292,27 @@ TDDFT_ALT_LINE = re.compile(
 )
 
 # =============================================================================
+# HDF5 mirror-write 失败行（治理任务书路径①：mirror ierr 纳入提取与告警）
+#
+# 样例（optgrad run.out.tmp）:
+#   " BDFH5-EGRAD: mirror write skipped, ierr=                  1001"
+# 样例（freq drv.log）:
+#   " Warning: UniMoVib failed to write BDF HDF5 frequency results, ierr=1"
+# =============================================================================
+
+MIRROR_WRITE_SKIP = re.compile(
+    r'(?P<module>BDFH5-[A-Za-z0-9_\-]+):\s*'
+    r'mirror write skipped,\s*ierr\s*=\s*(?P<ierr>-?\d+)',
+    re.IGNORECASE,
+)
+
+MIRROR_WRITE_FAIL = re.compile(
+    r'(?P<module>[A-Za-z0-9_\-]+)\s+failed to write BDF HDF5\s+'
+    r'(?P<quantity>[A-Za-z0-9_\- ]+?),\s*ierr\s*=\s*(?P<ierr>-?\d+)',
+    re.IGNORECASE,
+)
+
+# =============================================================================
 # Warnings / Errors
 # =============================================================================
 
