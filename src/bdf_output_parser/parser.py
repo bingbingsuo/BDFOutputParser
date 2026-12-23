@@ -1106,6 +1106,42 @@ class BDFOutputParser:
             point_group=pg,
         )
 
+    def _select_bohr_section(
+        self, content: str, matches: list[re.Match[str]]
+    ) -> str:
+        """在多个 Cartcoord(Bohr) 块中选取“最后一次真实计算输出的几何”。
+
+        真算例（WP2_H5_REPORT.md）实证同一输出里并存三种同头块：
+
+        - punch 读回块：块头前数行有 "Read molecular geometry from punch
+          file" 锚点，内容是 bdfopt/grad 写入 punch 的最新计算几何
+          （与 run.optgeom / HDF5 legacy optgeom current 同源）；
+        - 对称化打印块：xuanyuan 标准取向处理后的几何打印（可为 rotated
+          坐标，非持久化几何）；
+        - 模块输入回显块：块头前数行是模块边界横幅 ``|****…****|``，
+          内容是下一步模块的输入快照 —— 语义缺陷根源（旧逻辑取末块
+          会落入此块）。
+
+        选取优先级：最后一个 punch 读回块 > 最后一个非回显块 >
+        末块（无任何结构锚点时的旧行为回退，覆盖纯合成样本）。
+        判别只用块头上下文的结构锚点，不用“位置第几”启发式。
+        """
+        punch_reads: list[re.Match[str]] = []
+        computed: list[re.Match[str]] = []
+        for match in matches:
+            prefix = content[: match.start()].splitlines()
+            context = prefix[-P.BOHR_CONTEXT_LINES :] if prefix else []
+            if any(P.BOHR_PUNCH_MARKER.search(line) for line in context):
+                punch_reads.append(match)
+            elif not any(
+                P.BOHR_MODULE_BANNER.search(line) for line in context
+            ):
+                computed.append(match)
+        for candidates in (punch_reads, computed):
+            if candidates:
+                return candidates[-1].group(0)
+        return matches[-1].group(0)
+
     def _extract_atoms(self, content: str) -> list[Atom]:
         # 策略 0: 取最后一个 Angstrom 坐标块（优化最终结构）
         angstrom_matches = list(P.GEOMETRY_ANGSTROM_HEADER.finditer(content))
@@ -1118,9 +1154,11 @@ class BDFOutputParser:
                 return atoms
 
         # 策略 1: Bohr (Cartcoord) — BDF 输出格式: elem, x, y, z[, charge]
+        # 块选取语义: 最后一次真实计算输出的几何（punch 读回块优先，
+        # 排除下步模块的输入回显块），详见 _select_bohr_section。
         bohr_matches = list(P.GEOMETRY_BOHR.finditer(content))
         if bohr_matches:
-            section = bohr_matches[-1].group(0)
+            section = self._select_bohr_section(content, bohr_matches)
             atoms = self._parse_coord_lines(section, "bohr", charge_last=True)
             if atoms:
                 return atoms
