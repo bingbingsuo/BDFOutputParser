@@ -276,6 +276,8 @@ class BDFParseResult(BaseModel):
 
     warnings: list[str] = []
     errors: list[str] = []
+    # HDF5 mirror-write 失败事件（治理路径①：纳入提取与告警，见 MirrorWriteEvent）
+    mirror_write_events: list[MirrorWriteEvent] = []
     source_file: Optional[str] = None
 
     @computed_field
@@ -337,6 +339,21 @@ class ConsistencyWarning(BaseModel):
     message: str = ""
 
 
+class MirrorWriteEvent(BaseModel):
+    """文本通道中捕获的 HDF5 mirror-write 失败/跳过事件。
+
+    治理背景（关键数据权威源治理任务书 v1 §二.3）：mirror 写失败
+    （如 BDFH5-EGRAD ierr=1001、UniMoVib ierr=1）此前静默跳过——
+    若不告警，HDF5-first 会静默退化回 text 通道，权威层名存实亡。
+    """
+
+    module: str                        # e.g. "BDFH5-EGRAD" / "UniMoVib"
+    ierr: int                          # 非零即失败
+    quantity: Optional[str] = None     # 失败的数据量（fail 变体提供，如 "frequency results"）
+    line_number: Optional[int] = None  # 1-based 源文本行号
+    raw_line: Optional[str] = None     # 原始行（strip 后，审计用）
+
+
 class BDFUnifiedResult(BaseModel):
     """Versioned result interface consumed by BDFAssistant.
 
@@ -347,6 +364,9 @@ class BDFUnifiedResult(BaseModel):
 
     schema_version: str = "BDFUnifiedResult-v0.1"
     parser_version: str = ""
+    # 权威源策略（治理任务书路径①）：已入 HDF5 注册表的量以 HDF5 为唯一权威，
+    # 文本为 fallback（优先级而非调和）；output 打印永不作数值权威。
+    authority_policy: str = "hdf5-first-text-fallback"
     task_type: str | None = None
     run_status: UnifiedRunStatus = UnifiedRunStatus.UNKNOWN
     parse_status: UnifiedParseStatus = UnifiedParseStatus.UNAVAILABLE
