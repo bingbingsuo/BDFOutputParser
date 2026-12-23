@@ -72,6 +72,20 @@ GEOMETRY_BOHR = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 
+# Cartcoord(Bohr) 块来源判别锚点（真算例 optgrad/freq 实证，WP2 报告）：
+# 1) punch 读回块 — 块头前数行出现 "Read molecular geometry from punch file"，
+#    承载 bdfopt/grad 写入 punch 的最新计算几何（与 run.optgeom/HDF5 legacy 同源）；
+# 2) 模块输入回显块 — 块头前数行是模块边界横幅 |****…****|，随后跟
+#    "[ SCF control ]" 等控制段回显，内容可能是下一步模块的输入快照，
+#    不是本步计算输出的几何，选取时排除。
+BOHR_PUNCH_MARKER = re.compile(
+    r'Read\s+molecular\s+geometry\s+from\s+punch\s+file', re.IGNORECASE
+)
+BOHR_MODULE_BANNER = re.compile(r'^\|\*+\|\s*$', re.MULTILINE)
+
+# 块头向上回看的上下文行数：覆盖 punch 锚点(≤7 行)与模块横幅(≤4 行)
+BOHR_CONTEXT_LINES = 8
+
 # 策略 2: Optimized/Final geometry 关键词
 GEOMETRY_FINAL = re.compile(
     r'(?:Optimized|Final|Converged).*?geometry.*?(?=\n\n|\n\[|\n\|\||$)',

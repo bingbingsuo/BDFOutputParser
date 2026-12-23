@@ -4,18 +4,19 @@
 （run.out.tmp）与 run.bdfh5（BDFCoreState-v1.0）。
 
 原则：逐值直接比较，不做任何调和。文本通道打印 6 位小数（Bohr），
-一致判据取打印半 ulp 5e-7；超出即判 MISMATCH，如实记录观测差值
-（本套件中 optgrad 的 z 方向失配被钉死为常量断言，不许放宽）。
+一致判据取打印半 ulp 5e-7；超出即判 MISMATCH，如实记录观测差值。
 HDF5 通道未提供的字段记 HDF5_ABSENT，并断言解析器不编造 HDF5 值。
 
-实测结论（详见 WP2_H5_REPORT.md）：
-- freq：几何 12 值全部 OK（max |Δ| = 4.42e-7 bohr，打印精度内）；
-- optgrad：文本通道取最后一个 Cartcoord 块（下步 SCF 输入回显，
-  O z = 0.215564），HDF5 legacy optgeom current 为 punch 几何
-  （O z = 0.229937），3 个 z 失配 Δ ≈ +1.4373e-2 bohr；该 HDF5
-  几何在文本 run.out.tmp 行 4045-4047 逐字可复现（6 位打印）。
-- 两算例 /results 组均缺失：SCF/energy/optimization/frequency/tddft
-  HDF5 通道全部 HDF5_ABSENT，解析器 fail-closed 返回 None，不编造。
+历史与修复（详见 WP2_H5_REPORT.md 修复节）：
+- 修复前：optgrad 文本通道取最后一个 Cartcoord(Bohr) 块，落入下步
+  SCF 输入回显（O z = 0.215564），与 HDF5 legacy punch 几何
+  （O z = 0.229937）失配 Δ ≈ +1.4373e-2 bohr。
+- 修复（[wp2-h5-fix]）：`_select_bohr_section` 以结构锚点选取
+  “最后一次真实计算输出的几何”——punch 读回块（"Read molecular
+  geometry from punch file"）优先，排除模块横幅 |***…***| 之后的
+  输入回显块；无锚点样本回退旧行为（末块）。
+- 修复后：两算例双通道几何逐值一致（freq max |Δ| = 4.42e-7，
+  optgrad max |Δ| = 2.19e-7，均在打印精度内），判据 5e-7 未放宽。
 """
 
 from __future__ import annotations
@@ -28,17 +29,17 @@ from bdf_output_parser.models import ParseStatus
 
 from .conftest import WP1_FIXTURES
 
-# 文本通道 Bohr 坐标打印 6 位小数 → 半 ulp 容差
+# 文本通道 Bohr 坐标打印 6 位小数 → 半 ulp 容差（不放宽）
 TEXT_PRINT_TOL = 5e-7
 
 CASES = ("optgrad", "freq")
 
-# 文本通道逐值（run.out.tmp 最后一个 Cartcoord(Bohr) 块，6 位打印）
+# 文本通道逐值（修复后选取的 punch 读回块，6 位打印）
 TEXT_GEOM = {
     "optgrad": [
-        ("O", 0.000000, 0.000000, 0.215564),
-        ("H", -1.474859, 0.000000, -0.862256),
-        ("H", 1.474859, -0.000000, -0.862256),
+        ("O", 0.000000, 0.000000, 0.229937),
+        ("H", -1.474859, 0.000000, -0.847883),
+        ("H", 1.474859, -0.000000, -0.847883),
     ],
     "freq": [
         ("O", 0.000000, 0.000000, 0.209404),
@@ -59,13 +60,6 @@ H5_GEOM = {
         ("H", -1.4814997373696803, 9.071569556537117e-17, -0.8376164423811692),
         ("H", 1.4814997373696803, -9.071569556537118e-17, -0.8376164423811692),
     ],
-}
-
-# optgrad 记录在案的 z 失配（h5 - text，常量钉死，不许调和）
-OPTGRAD_Z_MISMATCH = {
-    "O": 0.22993697474689825 - 0.215564,
-    "H1": -0.8478828744912073 - (-0.862256),
-    "H2": -0.8478828744912073 - (-0.862256),
 }
 
 # 文本通道解析到的总能量（HDF5 无对应通道，仅校验其不被 HDF5 覆盖）
@@ -149,7 +143,7 @@ class TestFreqGeometryXcheck:
 
 
 # ===========================================================================
-# optgrad：z 方向真实失配 —— 如实记录，断言观测差值本身
+# optgrad：修复后双通道逐值一致 + 修复本身的两条回归锚
 # ===========================================================================
 
 
@@ -160,34 +154,43 @@ class TestOptgradGeometryXcheck:
         assert h5_current["natom"] == len(text_atoms) == 3
         assert h5_current["labels"] == [a.element for a in text_atoms]
 
-    def test_x_y_coordinates_match_within_print_precision(self):
+    def test_all_nine_coordinates_match_within_print_precision(self):
+        """验收目标：双通道逐值一致（判据 5e-7 不放宽）。"""
         records = _xcheck_geometry("optgrad")
         for rec in records:
-            if rec["field"].endswith((".x", ".y")):
-                assert rec["status"] == "OK", rec
-                assert abs(rec["delta"]) <= TEXT_PRINT_TOL
-        # 实测 H x 差 -2.1916e-7 bohr（打印精度内）
-        assert records[3]["delta"] == pytest.approx(-2.191632462178461e-7, abs=1e-12)
+            assert rec["status"] == "OK", rec
+            assert abs(rec["delta"]) <= TEXT_PRINT_TOL
+        worst = max(abs(r["delta"]) for r in records)
+        # 实测最差 |Δ| = 2.19e-7 bohr（H x），落在 6 位打印半 ulp 内
+        assert worst == pytest.approx(2.191632462178461e-7, abs=1e-12)
 
-    def test_z_mismatch_is_real_and_recorded_not_reconciled(self):
-        """3 个 z 失配按原样钉死；断言对象是观测差值，不做任何调和。"""
-        records = _xcheck_geometry("optgrad")
-        z_records = [r for r in records if r["field"].endswith(".z")]
-        assert len(z_records) == 3
-        for rec in z_records:
-            assert rec["status"] == "MISMATCH", rec
-        assert z_records[0]["delta"] == pytest.approx(
-            OPTGRAD_Z_MISMATCH["O"], abs=1e-12
-        )
-        assert z_records[1]["delta"] == pytest.approx(
-            OPTGRAD_Z_MISMATCH["H1"], abs=1e-12
-        )
-        assert z_records[2]["delta"] == pytest.approx(
-            OPTGRAD_Z_MISMATCH["H2"], abs=1e-12
-        )
-        # 差值量级如实记录：≈ +1.4373e-2 bohr，绝不等同于打印误差
-        for delta in OPTGRAD_Z_MISMATCH.values():
-            assert delta == pytest.approx(1.4373e-2, abs=2e-5)
+    def test_text_channel_excludes_module_input_echo(self):
+        """回归（修复语义①）：文本通道不得取下步模块输入回显块。
+        回显块（行 4280，O z = 0.215564）仍在文本中，但选取必须跳过。"""
+        atoms = _parse_text("optgrad").geometry.atoms
+        assert [(a.x, a.y, a.z) for a in atoms] != [
+            (0.0, 0.0, 0.215564),
+            (-1.474859, 0.0, -0.862256),
+            (1.474859, -0.0, -0.862256),
+        ]
+        raw = _fixture("optgrad", "run.out.tmp")
+        # 回显块与对称化打印块仍在文本中（未被删改，只是不被选取）
+        assert "0.000000     0.000000     0.215564" in raw
+
+    def test_text_geometry_equals_punch_optgeom_anchor(self):
+        """回归（修复语义②）：optgrad 文本通道几何 == run.optgeom/punch
+        几何（锚 O z = 0.229937），与 HDF5 legacy 通道同源。"""
+        atoms = _parse_text("optgrad").geometry.atoms
+        assert atoms[0].z == pytest.approx(0.229937, abs=5e-7)
+        assert [(a.x, a.y, a.z) for a in atoms] == [
+            (0.0, 0.0, 0.229937),
+            (-1.474859, 0.0, -0.847883),
+            (1.474859, -0.0, -0.847883),
+        ]
+        optgeom = _fixture("optgrad", "run.optgeom")
+        assert "0.2299369747" in optgeom
+        assert "-1.4748592192" in optgeom
+        assert "-0.8478828745" in optgeom
 
     def test_hdf5_geometry_is_verbatim_in_text_output(self):
         """HDF5 current 几何并非幻影：文本 run.out.tmp 行 4045-4047
@@ -206,16 +209,6 @@ class TestOptgradGeometryXcheck:
         raw = _fixture("optgrad", "run.out.tmp")
         assert "0.000000     0.000000     0.229937" in raw
         assert "-1.474859     0.000000    -0.847883" in raw
-        # 失配根源：文本通道取最后一个 Cartcoord 块（行 4280，输入回显），
-        # 与 HDF5 current（行 4045，punch 几何）不是同一快照。
-        assert "0.000000     0.000000     0.215564" in raw
-
-    def test_h5_current_matches_run_optgeom_file(self):
-        """run.optgeom 与 HDF5 legacy current 同源（punch 几何）。"""
-        optgeom = _fixture("optgrad", "run.optgeom")
-        assert "0.2299369747" in optgeom
-        assert "-1.4748592192" in optgeom
-        assert "-0.8478828745" in optgeom
 
 
 # ===========================================================================
@@ -280,20 +273,12 @@ class TestRunStatusXcheck:
 
 
 class TestXcheckManifestTotals:
-    def test_freq_manifest(self):
-        records = _xcheck_geometry("freq")
-        assert len(records) == 9
-        assert all(r["status"] == "OK" for r in records)
-
-    def test_optgrad_manifest(self):
-        records = _xcheck_geometry("optgrad")
+    @pytest.mark.parametrize("category", CASES)
+    def test_manifest(self, category):
+        """修复后两算例几何 9/9 逐值一致（判据 5e-7 不放宽）。"""
+        records = _xcheck_geometry(category)
         assert len(records) == 9
         ok = [r for r in records if r["status"] == "OK"]
         mismatch = [r for r in records if r["status"] == "MISMATCH"]
-        assert len(ok) == 6          # x:O/H1/H2 + y:O/H1/H2 全部打印精度内
-        assert len(mismatch) == 3    # 3 个 z
-        assert {r["field"] for r in mismatch} == {
-            "geometry.atom1.z",
-            "geometry.atom2.z",
-            "geometry.atom3.z",
-        }
+        assert len(ok) == 9
+        assert mismatch == []

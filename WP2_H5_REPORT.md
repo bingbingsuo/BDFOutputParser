@@ -82,15 +82,70 @@ freq total = -75.58580998 Ha（abs=5e-9 断言）；scf.converged=True 仅出自
 
 `read()` 一致性检查（`_build_consistency_warnings`）仅覆盖 run 状态、SCF、
 frequency、tddft 四类；本 fixture 下这些 HDF5 通道缺席 → 全部跳过，
-两算例 consistency_warnings == []（测试断言）。**optgrad 的几何失配不在
-内建检查覆盖面内** —— 如需由 read() 自动暴露，需后续扩一致性检查覆盖
-geometry 通道（本次不改动产品代码）。
+两算例 consistency_warnings == []（测试断言）。**修复前 optgrad 的几何
+失配不在内建检查覆盖面内**（修复后失配消除，见下节）。
+
+## 修复节（[wp2-h5-fix]，wolfbing 拍板 pending#39 案①）
+
+### 根因
+
+文本通道几何选取（`parser.py` `_extract_atoms` 策略 1）语义为"取最后一个
+Cartcoord(Bohr) 块"。真算例 optgrad/run.out.tmp 共 18 个同头块
+（块头行完全相同：`Atom  Cartcoord(Bohr)  Charge Basis Auxbas …`），
+末块是 **bdfopt 收尾后下步 SCF 模块的输入回显**（行 4280，其内容又是
+xuanyuan 对称化打印几何 0.215564 的复制），而非本步计算输出的持久化几何
+（行 4045，punch 几何 0.229937）。逐字打印层面末块 ≠ 计算几何 →
+文本 vs HDF5（legacy optgeom current，producer=rw_molegeom_in_punch，
+即 punch 几何）失配 +1.4373e-2 bohr。
+
+### 判别特征（结构锚点，非位置启发式）
+
+三种同头块仅能靠**块头上下文**区分，实证特征：
+
+| 来源 | 块头前文结构特征 | optgrad 实例（行号） |
+|---|---|---|
+| punch 读回块 | ≤7 行内有 `Read molecular geometry from punch file` 锚点 | 141/926/1705/2483/3260/4037 → 块 148/933/…/4044 |
+| 对称化打印块 | ≤4 行内有 `Molecule has been symmetrized` + `Number of symmery unique centers` | 4104 → 块 4107 |
+| 模块输入回显块 | ≤4 行内有模块边界横幅 `\|****…****\|`，块后跟 `[ SCF control ]` 等控制段回显 | 4276 → 块 4280 |
+
+同头块本身格式**无法区分**（三块共用同一表头、同一坐标行格式），故按
+任务预案改用稳健锚点：punch 读回锚点。语义定为"**最后一次从 punch 读回
+的持久化计算几何**"——它与 run.optgeom、HDF5 legacy optgeom current
+（producer=rw_molegeom_in_punch）三方同源，是唯一能让双通道逐值闭合的
+权威快照。注意：单纯"排除输入回显"不够——排除后末块是 xuanyuan
+对称化打印（0.215564，标准取向处理后的非持久化坐标），与 HDF5 仍差
+1.44e-2 bohr；必须以 punch 读回锚点为选取权威，报告如实记录此判别过程。
+
+### 改动点
+
+- `src/bdf_output_parser/patterns.py`：新增 `BOHR_PUNCH_MARKER`
+  （"Read molecular geometry from punch file"）、`BOHR_MODULE_BANNER`
+  （`^\|\*+\|\s*$`）、`BOHR_CONTEXT_LINES = 8`（向上回看窗口，覆盖
+  punch 锚点 ≤7 行与横幅 ≤4 行；实证窗口内无误报）。
+- `src/bdf_output_parser/parser.py`：策略 1 改经
+  `_select_bohr_section` 选取，优先级 =
+  最后一个 punch 读回块 > 最后一个非回显块 > 末块（无任何结构锚点的
+  纯合成样本回退旧行为，保证既有测试零回归）。
+
+### 验收矩阵
+
+| 验收项 | 判据 | 结果 |
+|---|---|---|
+| optgrad 双通道几何逐值一致 | 9 坐标 \|Δ\| ≤ 5e-7（判据不放宽） | ✅ max \|Δ\| = 2.19e-7 bohr（H x） |
+| freq 不回退 | 9 坐标 \|Δ\| ≤ 5e-7 | ✅ max \|Δ\| = 4.42e-7 bohr（修复前后同值） |
+| 回归① 文本通道排除输入回显 | 选取 ≠ 回显块值（0.215564 仍在文本但不被选） | ✅ `test_text_channel_excludes_module_input_echo` |
+| 回归② 文本几何 == run.optgeom/punch | 锚 O z = 0.229937（10 位 0.2299369747 同文件实证） | ✅ `test_text_geometry_equals_punch_optgeom_anchor` |
+| 全量 pytest 不回退 | 基线 193P/6S | ✅ 193 passed, 6 skipped |
+| 既有断言语义不动 | 溶剂/TDDFT 契约 + WP1 三件套全绿 | ✅ 82 passed（四文件合跑），未改任何既有断言 |
+| WP2 文件测试数 | 20 例 | ✅ 20 collected, 全绿 |
 
 ## 验证
 
-- 新增 `tests/test_wp2_hdf5_xcheck.py`：20 例（19 通过 + 参数化展开计入总数）。
-- 全量 pytest：**193 passed, 6 skipped**（基线 173 passed + 新增 20，全绿）。
+- `tests/test_wp2_hdf5_xcheck.py`：20 例全绿（含修复后 optgrad 双通道
+  逐值一致验收与两条回归锚）。
+- 全量 pytest：**193 passed, 6 skipped**（与修复前基线持平，全绿）。
 - h5py 3.16.0（安装于运行 venv，仅测试依赖，core_state extra 既有声明）。
-- 未改动 src/ 产品代码；未 push；主仓未触碰。
+- 产品代码改动仅限几何块选取（patterns.py + parser.py，见修复节）；
+  未 push；主仓未触碰。
 
 TASK_DONE
