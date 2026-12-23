@@ -224,3 +224,26 @@ class TestCoverageMatrixDoc:
 
     def test_doc_covers_tolerance_rule_reference(self, matrix_text):
         assert "parse_format_tolerance" in matrix_text
+
+
+class TestToleranceStrictValidation:
+    """bdfherm 审查补充：非法/残缺格式必须抛 ValueError，不许静默兜底到 d=0（半 ulp=0.5，宽松方向失守）。"""
+
+    def test_garbage_format_raises(self):
+        with pytest.raises(ValueError):
+            parse_format_tolerance("garbage")
+
+    def test_bare_descriptor_raises(self):
+        with pytest.raises(ValueError):
+            parse_format_tolerance("XYZ14.6")
+
+    def test_integer_format_still_allowed(self):
+        # 整数格式（I5）= d 0 → 半 ulp 0.5，显式合法
+        assert parse_format_tolerance("I5") == 0.5
+
+    def test_known_forms_still_derive(self):
+        assert parse_format_tolerance("F12.6") == 5e-7
+        assert parse_format_tolerance("%20.10F") == 5e-11
+        assert parse_format_tolerance("ES14.6E3") == 5e-7
+        assert parse_format_tolerance("1PE13.6") == 5e-7
+        assert parse_format_tolerance("D20.12") == 5e-13

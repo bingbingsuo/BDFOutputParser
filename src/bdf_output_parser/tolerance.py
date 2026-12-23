@@ -32,7 +32,18 @@ def format_decimals(fmt: str) -> int:
     """
     if not isinstance(fmt, str) or not fmt.strip():
         raise ValueError(f"empty print format: {fmt!r}")
-    s = _FORMAT_PREFIX_RE.sub("", fmt.strip().lstrip("%").strip())
+    s = fmt.strip().lstrip("%").strip()
+    # 归一：剥去已知的 Fortran/C 格式描述符记号（位置不限——"F12.6" 前缀式、
+    # "20.10F" printf 尾缀式、"ES14.6E3"/"1PE13.6" 复合式都要归一到 "w.d"）
+    s = re.sub(r"(?i)\d*PE", "", s)      # 1PE / PE 指数缩放因子
+    s = re.sub(r"(?i)(ES|EN)", "", s)    # ES/EN（须先于单 E）
+    s = re.sub(r"(?i)E\d", "", s)        # E3 指数位宽后缀
+    s = re.sub(r"(?i)[FEDGLI]", "", s)   # 单字母描述符（含整数 I）
+    s = s.strip()
+    if not re.fullmatch(r"\d+(?:\.\d+)?", s):
+        # 未知描述符/残缺格式：判据必须显式可推导，不许静默兜底
+        # （若放行会落 d=0 → 半 ulp=0.5，往宽松方向静默失守）
+        raise ValueError(f"unrecognized print format: {fmt!r}")
     m = _DECIMALS_RE.search(s)
     if m is None:
         # 整数格式（如 I5）或裸字段宽：小数位 0
