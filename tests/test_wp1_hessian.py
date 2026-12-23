@@ -2,7 +2,7 @@
 
 数据源: tests/fixtures/wp1/freq 的 run.hess / run.umv (FFX) /
 run.out.tmp (CHECKDATA:HESS:GS) / drv.log (CHECKDATA:BDFOPT:HESSIAN)。
-H2O/cc-pvQZ RHF，3 原子 → 9×9 笛卡尔 Hessian (Hartree/Bohr^2)。
+H2O/3-21G RHF，3 原子 → 9×9 笛卡尔 Hessian (Hartree/Bohr^2)。
 """
 
 from __future__ import annotations
