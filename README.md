@@ -47,6 +47,9 @@ md = MarkdownReporter(language="zh").render(result)
 | 优化 | converged, n_steps, final_energy, max_force, rms_force |
 | SCF | converged, n_iterations, final_energy, diis_error |
 
+溶剂化激发态新增 `Te`、`omega`、可选 `soc_splitting` 及逐字段来源锚；
+单位、缺失语义与 SOC 参考点见 [溶剂化激发态契约 v1](docs/solvent-excited-state-contract-v1.md)。
+
 ## JSON 输出示例
 
 ```json

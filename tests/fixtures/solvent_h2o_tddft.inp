@@ -1,0 +1,37 @@
+$COMPASS
+Title
+ Parser solvent contract water absorption
+Basis
+ STO-3G
+Geometry
+ O  0.000000  0.000000  0.000000
+ H  0.000000  0.757000  0.587000
+ H  0.000000 -0.757000  0.587000
+End Geometry
+Nosymm
+$END
+
+$XUANYUAN
+$END
+
+$SCF
+RKS
+DFT
+ B3LYP
+Charge
+ 0
+Spin
+ 1
+Solvent
+ H2O
+SolModel
+ IEFPCM
+$END
+
+$TDDFT
+Nroots
+ 3
+SolNeqLR
+Iprt
+ 3
+$END

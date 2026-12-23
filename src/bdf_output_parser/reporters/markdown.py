@@ -332,8 +332,9 @@ class MarkdownReporter:
         for s in states:
             sym = s.symmetry or "-"
             dom = s.dominant_transition or "-"
+            oscillator = f"{s.oscillator_strength:.4f}" if s.oscillator_strength is not None else "-"
             lines.append(
-                f"| {s.index} | {sym} | {s.energy_ev:.4f} | {s.wavelength_nm:.2f} | {s.oscillator_strength:.4f} | {dom} |"
+                f"| {s.index} | {sym} | {s.energy_ev:.4f} | {s.wavelength_nm:.2f} | {oscillator} | {dom} |"
             )
 
         return "\n".join(lines)

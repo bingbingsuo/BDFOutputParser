@@ -1,0 +1,33 @@
+$COMPASS
+Title
+ H2O freq fixture
+Basis
+ 3-21G
+Geometry
+ O  0.000000000   0.000000000    0.369372944
+ H  0.000000000  -0.783975899   -0.184686472
+ H  0.000000000   0.783975899   -0.184686472
+End geometry
+Check
+Skeleton
+$END
+
+$bdfopt
+solver
+ 1
+hess
+ only
+$end
+
+$XUANYUAN
+$END
+
+$SCF
+RHF
+$END
+
+$resp
+geom
+numinttype
+ 1
+$end

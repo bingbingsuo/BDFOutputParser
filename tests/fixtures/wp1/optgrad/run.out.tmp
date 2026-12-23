@@ -1,0 +1,4670 @@
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:14
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.209404110600
+H       -1.481499737400     0.000000000000    -0.837616442400
+H        1.481499737400     0.000000000000    -0.837616442400
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.209404     8.00    1     0     0     0   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+  H        1.481500     0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.09228355
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.00000000
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.209404     8.00    1     0     0     0   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:14
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:14
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.1571157996 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.010               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.010
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.00 SYS:       0.01 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:14
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:15
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.209404     8.00    1     0     1     4   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     1     2   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.15711580
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ File /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb does not exist
+ 
+ Warning: input orbital file not found
+ Switching to atomic guess...
+ [ATOM SCF control]
+  heff=                      0
+ After initial atom grid ...
+ Finish atom    1  O             -73.8654283850
+ After initial atom grid ...
+ Finish atom    2  H              -0.4961986360
+ 
+ 
+ Superposition of atomic densities as initial guess.
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =    -74.8578256570
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5448144176      -0.6869887606       0.0399102654       0.2418536912    0.0000      0.00
+   2      1    0.000     -75.5402304690       0.0045839487       0.0133654391       0.0772109175    0.0000      0.00
+   3      2    0.000     -75.5773385958      -0.0371081268       0.0042196761       0.0278420624    0.0000      0.00
+   4      3    0.000     -75.5855835237      -0.0082449280       0.0008557858       0.0038387828    0.0000      0.00
+   5      4    0.000     -75.5858041528      -0.0002206291       0.0001730750       0.0011154788    0.0000      0.00
+   6      5    0.000     -75.5858099657      -0.0000058129       0.0000099565       0.0000657470    0.0000      0.00
+   7      6    0.000     -75.5858099775      -0.0000000119       0.0000020120       0.0000165226    0.0000      0.00
+   8      7    0.000     -75.5858099780      -0.0000000005       0.0000000511       0.0000003406    0.0000      0.00
+ diis is closed at iter =   8
+   9      1    0.000     -75.5858099780      -0.0000000000       0.0000000076       0.0000000560    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.010 S        0.010 S        0.000 S
+
+ Final DeltaE = -3.410605131648481E-013
+ Final DeltaD =  7.568269693039563E-009  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58580998
+   E_ele =               -84.74292578
+   E_nn  =                 9.15711580
+   E_1e  =              -122.60267293
+   E_ne  =              -198.04983494
+   E_kin =                75.44716201
+   E_ee  =                37.85974715
+   E_xc  =                 0.00000000
+   Virial Ratio            2.001838
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.424104       -1.3220619      -0.52705280    
+ Energy of vir-orbs:    A1            4
+           0.26331158        1.2731712        1.8583210        3.1043131    
+
+ Energy of occ-orbs:    B1            1
+          -0.69197239    
+ Energy of vir-orbs:    B1            3
+           0.36340085        1.2211466        2.0291392    
+
+ Energy of occ-orbs:    B2            1
+          -0.47639795    
+ Energy of vir-orbs:    B2            1
+            1.7851013    
+ 
+ Alpha   HOMO energy:      -0.47639795 au     -12.96345340 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26331158 au       7.16507582 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73970954 au      20.12852922 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42410       -1.32206       -0.52705        0.26331        1.27317        1.85832
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322        0.22978       -0.08469        0.11147        0.06670       -0.04030
+      2 1O|2S0              -0.09584       -0.21801        0.07878       -0.03632       -0.08877        0.11650
+      3 1O|3S0               0.03786       -0.70851        0.38961       -1.05549       -0.11216        0.16776
+      4 1O|2P0               0.00340        0.07914        0.44714        0.20303        0.24035        1.01850
+      5 1O|3P0              -0.00631        0.08866        0.51945        0.44946        0.29741       -1.12439
+      6 2H|1S0              -0.00337       -0.16462       -0.17763        0.07518        1.38403       -0.31376
+      7 2H|2S0              -0.00987       -0.02819       -0.14706        1.22486       -0.69807       -0.14012
+ 
+         Orbital                 7
+         Energy              3.10431
+         Occ No.             0.00000
+      1 1O|1S0               0.08685
+      2 1O|2S0              -1.64079
+      3 1O|3S0               1.97828
+      4 1O|2P0               0.14680
+      5 1O|3P0              -0.44807
+      6 2H|1S0              -0.36476
+      7 2H|2S0              -0.51774
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.69197        0.36340        1.22115        2.02914
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39634        0.30164       -0.20553        1.06649
+      2 1O|3P1               0.36729        0.78152       -0.46342       -1.43049
+      3 2H|1S0              -0.33080        0.04254       -1.37702       -0.24134
+      4 2H|2S0              -0.25173        1.64640        0.93613       -0.69819
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47640        1.78510
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52048       -1.02968
+      2 1O|3P-1             -0.63286        0.96469
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7397
+     2H       0.3699
+     3H       0.3699
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4726
+     2H       0.2363
+     3H       0.2363
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:-.1859E-15 -.1226E-32 -.2357E+01
+   Nucl:0.0000E+00 0.6266E-31 0.0000E+00
+   Totl:   -0.0000     0.0000    -2.3574     2.3574
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585809978
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.120            0.020               0.120
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.12  S
+    Total system  time:          0.02  S
+    Total wall    time:          0.12  S
+ 
+    Current time   2026-12-23  12:23:15
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:15
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -2.8058526253
+        H              2.0989981554         -0.0000000000          1.4029263127
+        H             -2.0989981554          0.0000000000          1.4029263127
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.7708217157
+        H              1.9249023897          0.0000000000          1.3854108579
+        H             -1.9249023897          0.0000000000          1.3854108579
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.770822
+  CHECKDATA:GRAD:ERI_GRAD:         1.924902         0.000000         1.385411
+  CHECKDATA:GRAD:ERI_GRAD:        -1.924902         0.000000         1.385411
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.010               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.10E-01    0.10E-01    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000       -0.0109188959
+     2        0.0028567724       -0.0000000000        0.0054594480
+     3       -0.0028567724       -0.0000000000        0.0054594480
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -0.0109188959
+        H              0.0028567724         -0.0000000000          0.0054594480
+        H             -0.0028567724         -0.0000000000          0.0054594480
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000        -0.010919
+  CHECKDATA:GRAD:TOT_GRAD:         0.002857         0.000000         0.005459
+  CHECKDATA:GRAD:TOT_GRAD:        -0.002857         0.000000         0.005459
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.02  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:15
+    End running module grad
+|******************************************************************************|
+ 
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:15
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.225036237300
+H       -1.485589659000     0.000000000000    -0.845432505800
+H        1.485589659000     0.000000000000    -0.845432505800
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.225036     8.00    1     0     0     0   E     15.9949
+  H       -1.485590     0.000000    -0.845433     1.00    2     0     0     0   E      1.0073
+  H        1.485590     0.000000    -0.845433     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.10529275
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.01094249
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214094     8.00    1     0     0     0   E     15.9949
+  H       -1.485590     0.000000    -0.856375     1.00    2     0     0     0   E      1.0073
+  H        1.485590    -0.000000    -0.856375     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.02  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:15
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:15
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.0745453553 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.000
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.01 SYS:       0.00 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.08  S
+ 
+    Current time   2026-12-23  12:23:15
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:15
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214094     8.00    1     0     1     4   E     15.9949
+  H       -1.485590     0.000000    -0.856375     1.00    2     0     1     2   E      1.0073
+  H        1.485590    -0.000000    -0.856375     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.07454536
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ Read guess orb:  nden=1  nreps= 4  norb=   13  lenmo=     69
+ Read orbital title:  TITLE - SCF Canonical Orbital
+ realmat_invsqrt_iter: iter  1 deviation  0.87938E-03
+ realmat_invsqrt_iter: iter  2 deviation  0.48050E-06
+ realmat_invsqrt_iter: iter  3 deviation  0.14655E-12
+ realmat_invsqrt_iter: iter  4 deviation  0.22204E-15
+ Initial guess orbitals have been symmetrically orthonormalized
+Orbitals initialization is completed.
+
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =   -113.4214640239
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5853988936      37.8360651303       0.0018047505       0.0180068454    0.0000      0.00
+   2      1    0.000     -75.5858948290      -0.0004959354       0.0003760251       0.0027378153    0.0000      0.00
+   3      2    0.000     -75.5859218144      -0.0000269854       0.0003190660       0.0024876601    0.0000      0.00
+   4      3    0.000     -75.5859259712      -0.0000041568       0.0000893371       0.0007022921    0.0000      0.00
+   5      4    0.000     -75.5859270821      -0.0000011109       0.0000050934       0.0000293395    0.0000      0.00
+   6      5    0.000     -75.5859270852      -0.0000000031       0.0000004894       0.0000036122    0.0000      0.00
+ diis is closed at iter =   6
+   7      1    0.000     -75.5859270852      -0.0000000000       0.0000000478       0.0000003884    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.010 S        0.000 S        0.000 S
+
+ Final DeltaE = -3.169020601490047E-011
+ Final DeltaD =  4.778914810436865E-008  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58592709
+   E_ele =               -84.66047244
+   E_nn  =                 9.07454536
+   E_1e  =              -122.44911207
+   E_ne  =              -197.86383836
+   E_kin =                75.41472629
+   E_ee  =                37.78863963
+   E_xc  =                 0.00000000
+   Virial Ratio            2.002270
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.426965       -1.3189347      -0.52795011    
+ Energy of vir-orbs:    A1            4
+           0.26033218        1.2690663        1.8625483        3.1007998    
+
+ Energy of occ-orbs:    B1            1
+          -0.68542439    
+ Energy of vir-orbs:    B1            3
+           0.35990551        1.2098907        2.0272351    
+
+ Energy of occ-orbs:    B2            1
+          -0.47664019    
+ Energy of vir-orbs:    B2            1
+            1.7843848    
+ 
+ Alpha   HOMO energy:      -0.47664019 au     -12.97004505 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26033218 au       7.08400197 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73697237 au      20.05404701 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42696       -1.31893       -0.52795        0.26033        1.26907        1.86255
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322       -0.22993       -0.08511        0.11057        0.06518       -0.04123
+      2 1O|2S0              -0.09574        0.21814        0.07945       -0.03646       -0.09180        0.12431
+      3 1O|3S0               0.03761        0.71052        0.39123       -1.04000       -0.08611        0.15694
+      4 1O|2P0               0.00341       -0.07815        0.44510        0.20744        0.24830        1.01659
+      5 1O|3P0              -0.00634       -0.08900        0.51652        0.45654        0.28114       -1.12738
+      6 2H|1S0              -0.00342        0.16188       -0.17961        0.07660        1.37632       -0.32799
+      7 2H|2S0              -0.00969        0.02949       -0.15219        1.21551       -0.71105       -0.13074
+ 
+         Orbital                 7
+         Energy              3.10080
+         Occ No.             0.00000
+      1 1O|1S0              -0.08716
+      2 1O|2S0               1.63763
+      3 1O|3S0              -1.96278
+      4 1O|2P0              -0.15210
+      5 1O|3P0               0.45423
+      6 2H|1S0               0.36967
+      7 2H|2S0               0.50671
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.68542        0.35991        1.20989        2.02724
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39524        0.30425       -0.20375        1.06575
+      2 1O|3P1               0.36976        0.77862       -0.43286       -1.41872
+      3 2H|1S0              -0.32786        0.04826       -1.36881       -0.24307
+      4 2H|2S0              -0.25725        1.62744        0.96366       -0.67914
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47664        1.78438
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52099       -1.02943
+      2 1O|3P-1             -0.63239        0.96500
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7341
+     2H       0.3670
+     3H       0.3670
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4720
+     2H       0.2360
+     3H       0.2360
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:0.7050E-16 0.3784E-32 -.2376E+01
+   Nucl:0.0000E+00 0.3133E-31 0.0000E+00
+   Totl:    0.0000     0.0000    -2.3755     2.3755
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585927085
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.130            0.010               0.140
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.13  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.14  S
+ 
+    Current time   2026-12-23  12:23:15
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:16
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -2.7897607826
+        H              2.0490832041         -0.0000000000          1.3948803913
+        H             -2.0490832041          0.0000000000          1.3948803913
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.7796142672
+        H              1.8764103188          0.0000000000          1.3898071336
+        H             -1.8764103188          0.0000000000          1.3898071336
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.779614
+  CHECKDATA:GRAD:ERI_GRAD:         1.876410         0.000000         1.389807
+  CHECKDATA:GRAD:ERI_GRAD:        -1.876410         0.000000         1.389807
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.010            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.20E-01    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000        0.0007012126
+     2       -0.0032842152       -0.0000000000       -0.0003506063
+     3        0.0032842152       -0.0000000000       -0.0003506063
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000          0.0007012126
+        H             -0.0032842152         -0.0000000000         -0.0003506063
+        H              0.0032842152         -0.0000000000         -0.0003506063
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000         0.000701
+  CHECKDATA:GRAD:TOT_GRAD:        -0.003284         0.000000        -0.000351
+  CHECKDATA:GRAD:TOT_GRAD:         0.003284         0.000000        -0.000351
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.08  S
+ 
+    Current time   2026-12-23  12:23:16
+    End running module grad
+|******************************************************************************|
+ 
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:16
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.224792728000
+H       -1.482409215800     0.000000000000    -0.845310751100
+H        1.482409215800     0.000000000000    -0.845310751100
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.224793     8.00    1     0     0     0   E     15.9949
+  H       -1.482409     0.000000    -0.845311     1.00    2     0     0     0   E      1.0073
+  H        1.482409     0.000000    -0.845311     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.10509010
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.01077203
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214021     8.00    1     0     0     0   E     15.9949
+  H       -1.482409     0.000000    -0.856083     1.00    2     0     0     0   E      1.0073
+  H        1.482409    -0.000000    -0.856083     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:16
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:16
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.0886170618 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.010
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.00 SYS:       0.01 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:16
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:16
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214021     8.00    1     0     1     4   E     15.9949
+  H       -1.482409     0.000000    -0.856083     1.00    2     0     1     2   E      1.0073
+  H        1.482409    -0.000000    -0.856083     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.08861706
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ Read guess orb:  nden=1  nreps= 4  norb=   13  lenmo=     69
+ Read orbital title:  TITLE - SCF Canonical Orbital
+ realmat_invsqrt_iter: iter  1 deviation  0.31310E-04
+ realmat_invsqrt_iter: iter  2 deviation  0.54703E-09
+ realmat_invsqrt_iter: iter  3 deviation  0.22204E-15
+ Initial guess orbitals have been symmetrically orthonormalized
+Orbitals initialization is completed.
+
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =   -113.3783531273
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5859310603      37.7924220670       0.0002293487       0.0020863456    0.0000      0.00
+   2      1    0.000     -75.5859429685      -0.0000119082       0.0000516323       0.0002897743    0.0000      0.00
+   3      2    0.000     -75.5859433757      -0.0000004072       0.0000196370       0.0001095007    0.0000      0.00
+   4      3    0.000     -75.5859434432      -0.0000000675       0.0000080968       0.0000556492    0.0000      0.00
+   5      4    0.000     -75.5859434566      -0.0000000133       0.0000006744       0.0000055591    0.0000      0.00
+   6      5    0.000     -75.5859434566      -0.0000000000       0.0000000417       0.0000003821    0.0000      0.00
+ diis is closed at iter =   6
+   7      1    0.000     -75.5859434566      -0.0000000000       0.0000000020       0.0000000138    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.000 S        0.000 S        0.000 S
+
+ Final DeltaE = -1.136868377216160E-013
+ Final DeltaD =  2.016525857038865E-009  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58594346
+   E_ele =               -84.67456052
+   E_nn  =                 9.08861706
+   E_1e  =              -122.47365142
+   E_ne  =              -197.89416683
+   E_kin =                75.42051541
+   E_ee  =                37.79909090
+   E_xc  =                 0.00000000
+   Virial Ratio            2.002193
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.426752       -1.3197675      -0.52835332    
+ Energy of vir-orbs:    A1            4
+           0.26081939        1.2714547        1.8623351        3.1018043    
+
+ Energy of occ-orbs:    B1            1
+          -0.68609145    
+ Energy of vir-orbs:    B1            3
+           0.36036275        1.2101121        2.0267798    
+
+ Energy of occ-orbs:    B2            1
+          -0.47677028    
+ Energy of vir-orbs:    B2            1
+            1.7843469    
+ 
+ Alpha   HOMO energy:      -0.47677028 au     -12.97358489 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26081939 au       7.09725975 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73758967 au      20.07084464 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42675       -1.31977       -0.52835        0.26082        1.27145        1.86234
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322       -0.22987       -0.08524        0.11059        0.06551       -0.04134
+      2 1O|2S0              -0.09576        0.21809        0.07953       -0.03636       -0.09186        0.12410
+      3 1O|3S0               0.03765        0.71012        0.39177       -1.04184       -0.09028        0.15880
+      4 1O|2P0               0.00342       -0.07852        0.44514        0.20709        0.24891        1.01648
+      5 1O|3P0              -0.00636       -0.08920        0.51638        0.45636        0.28388       -1.12834
+      6 2H|1S0              -0.00343        0.16233       -0.17969        0.07587        1.37796       -0.32855
+      7 2H|2S0              -0.00972        0.02923       -0.15150        1.21677       -0.70846       -0.13170
+ 
+         Orbital                 7
+         Energy              3.10180
+         Occ No.             0.00000
+      1 1O|1S0              -0.08700
+      2 1O|2S0               1.63815
+      3 1O|3S0              -1.96591
+      4 1O|2P0              -0.15202
+      5 1O|3P0               0.45579
+      6 2H|1S0               0.37101
+      7 2H|2S0               0.50793
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.68609        0.36036        1.21011        2.02678
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39551        0.30393       -0.20279        1.06590
+      2 1O|3P1               0.36950        0.77872       -0.43704       -1.41872
+      3 2H|1S0              -0.32831        0.04783       -1.36945       -0.24032
+      4 2H|2S0              -0.25677        1.63112        0.96107       -0.68301
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47677        1.78435
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52095       -1.02944
+      2 1O|3P-1             -0.63242        0.96498
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7343
+     2H       0.3672
+     3H       0.3672
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4716
+     2H       0.2358
+     3H       0.2358
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:0.1384E-15 0.6199E-32 -.2377E+01
+   Nucl:0.0000E+00 0.6266E-31 0.0000E+00
+   Totl:    0.0000     0.0000    -2.3769     2.3769
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585943457
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.110            0.010               0.110
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.11  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.11  S
+ 
+    Current time   2026-12-23  12:23:16
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:16
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -2.8016103735
+        H              2.0542924279         -0.0000000000          1.4008051867
+        H             -2.0542924279          0.0000000000          1.4008051867
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.7918777292
+        H              1.8769363395          0.0000000000          1.3959388646
+        H             -1.8769363395          0.0000000000          1.3959388646
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.791878
+  CHECKDATA:GRAD:ERI_GRAD:         1.876936         0.000000         1.395939
+  CHECKDATA:GRAD:ERI_GRAD:        -1.876936         0.000000         1.395939
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.010               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000       -0.0005957306
+     2       -0.0018549170       -0.0000000000        0.0002978653
+     3        0.0018549170       -0.0000000000        0.0002978653
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -0.0005957306
+        H             -0.0018549170         -0.0000000000          0.0002978653
+        H              0.0018549170         -0.0000000000          0.0002978653
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000        -0.000596
+  CHECKDATA:GRAD:TOT_GRAD:        -0.001855         0.000000         0.000298
+  CHECKDATA:GRAD:TOT_GRAD:         0.001855         0.000000         0.000298
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:16
+    End running module grad
+|******************************************************************************|
+ 
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.227804628900
+H       -1.476308069900     0.000000000000    -0.846816701600
+H        1.476308069900     0.000000000000    -0.846816701600
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.227805     8.00    1     0     0     0   E     15.9949
+  H       -1.476308     0.000000    -0.846817     1.00    2     0     0     0   E      1.0073
+  H        1.476308     0.000000    -0.846817     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.10759663
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.01288036
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214924     8.00    1     0     0     0   E     15.9949
+  H       -1.476308     0.000000    -0.859697     1.00    2     0     0     0   E      1.0073
+  H        1.476308    -0.000000    -0.859697     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:17
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.1009777489 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.010
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.00 SYS:       0.01 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:17
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.214924     8.00    1     0     1     4   E     15.9949
+  H       -1.476308     0.000000    -0.859697     1.00    2     0     1     2   E      1.0073
+  H        1.476308    -0.000000    -0.859697     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.10097775
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ Read guess orb:  nden=1  nreps= 4  norb=   13  lenmo=     69
+ Read orbital title:  TITLE - SCF Canonical Orbital
+ realmat_invsqrt_iter: iter  1 deviation  0.91201E-04
+ realmat_invsqrt_iter: iter  2 deviation  0.43313E-08
+ realmat_invsqrt_iter: iter  3 deviation  0.22204E-15
+ Initial guess orbitals have been symmetrically orthonormalized
+Orbitals initialization is completed.
+
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =   -113.3880994443
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5859399668      37.8021594776       0.0002491654       0.0012768118    0.0000      0.00
+   2      1    0.000     -75.5859574991      -0.0000175323       0.0000922632       0.0003817844    0.0000      0.00
+   3      2    0.000     -75.5859582795      -0.0000007804       0.0000200638       0.0001521265    0.0000      0.00
+   4      3    0.000     -75.5859583076      -0.0000000281       0.0000057283       0.0000318460    0.0000      0.00
+   5      4    0.000     -75.5859583182      -0.0000000106       0.0000005990       0.0000025955    0.0000      0.00
+ diis is closed at iter =   5
+   6      1    0.000     -75.5859583183      -0.0000000001       0.0000001543       0.0000012377    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.010 S        0.000 S        0.000 S
+
+ Final DeltaE = -8.556355624023126E-011
+ Final DeltaD =  1.542844791097293E-007  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58595832
+   E_ele =               -84.68693607
+   E_nn  =                 9.10097775
+   E_1e  =              -122.49294785
+   E_ne  =              -197.91892881
+   E_kin =                75.42598096
+   E_ee  =                37.80601178
+   E_xc  =                 0.00000000
+   Virial Ratio            2.002121
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.426932       -1.3208984      -0.52944485    
+ Energy of vir-orbs:    A1            4
+           0.26120619        1.2757778        1.8628401        3.1031934    
+
+ Energy of occ-orbs:    B1            1
+          -0.68607514    
+ Energy of vir-orbs:    B1            3
+           0.36056293        1.2081098        2.0253623    
+
+ Energy of occ-orbs:    B2            1
+          -0.47711416    
+ Energy of vir-orbs:    B2            1
+            1.7840998    
+ 
+ Alpha   HOMO energy:      -0.47711416 au     -12.98294247 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26120619 au       7.10778522 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73832036 au      20.09072769 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42693       -1.32090       -0.52944        0.26121        1.27578        1.86284
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322       -0.22979       -0.08561        0.11043        0.06588       -0.04178
+      2 1O|2S0              -0.09577        0.21803        0.07984       -0.03618       -0.09266        0.12541
+      3 1O|3S0               0.03770        0.70967        0.39332       -1.04236       -0.09364        0.16040
+      4 1O|2P0               0.00343       -0.07911        0.44478        0.20733        0.25203        1.01580
+      5 1O|3P0              -0.00641       -0.08971        0.51541        0.45754        0.28620       -1.13109
+      6 2H|1S0              -0.00346        0.16273       -0.18031        0.07461        1.37981       -0.33297
+      7 2H|2S0              -0.00972        0.02896       -0.15117        1.21737       -0.70567       -0.13168
+ 
+         Orbital                 7
+         Energy              3.10319
+         Occ No.             0.00000
+      1 1O|1S0              -0.08672
+      2 1O|2S0               1.63856
+      3 1O|3S0              -1.96927
+      4 1O|2P0              -0.15303
+      5 1O|3P0               0.46062
+      6 2H|1S0               0.37505
+      7 2H|2S0               0.50811
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.68608        0.36056        1.20811        2.02536
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39587        0.30382       -0.20028        1.06607
+      2 1O|3P1               0.36949        0.77827       -0.43933       -1.41605
+      3 2H|1S0              -0.32864        0.04818       -1.36901       -0.23466
+      4 2H|2S0              -0.25699        1.63496        0.96157       -0.68727
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47711        1.78410
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52099       -1.02942
+      2 1O|3P-1             -0.63238        0.96501
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7335
+     2H       0.3668
+     3H       0.3668
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4707
+     2H       0.2353
+     3H       0.2353
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:-.8239E-16 0.4122E-32 -.2384E+01
+   Nucl:0.0000E+00 -.3133E-31 0.0000E+00
+   Totl:   -0.0000    -0.0000    -2.3839     2.3839
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585958318
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.120            0.010               0.120
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.12  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.12  S
+ 
+    Current time   2026-12-23  12:23:17
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.8240287287
+        H              2.0545224817         -0.0000000000          1.4120143644
+        H             -2.0545224817          0.0000000000          1.4120143644
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.8207913839
+        H              1.8670061340          0.0000000000          1.4103956920
+        H             -1.8670061340          0.0000000000          1.4103956920
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.820791
+  CHECKDATA:GRAD:ERI_GRAD:         1.867006         0.000000         1.410396
+  CHECKDATA:GRAD:ERI_GRAD:        -1.867006         0.000000         1.410396
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000       -0.0008630297
+     2       -0.0000403330       -0.0000000000        0.0004315148
+     3        0.0000403330       -0.0000000000        0.0004315148
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -0.0008630297
+        H             -0.0000403330         -0.0000000000          0.0004315148
+        H              0.0000403330         -0.0000000000          0.0004315148
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000        -0.000863
+  CHECKDATA:GRAD:TOT_GRAD:        -0.000040         0.000000         0.000432
+  CHECKDATA:GRAD:TOT_GRAD:         0.000040         0.000000         0.000432
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:17
+    End running module grad
+|******************************************************************************|
+ 
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.229791537900
+H       -1.474878584300     0.000000000000    -0.847810155900
+H        1.474878584300     0.000000000000    -0.847810155900
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.229792     8.00    1     0     0     0   E     15.9949
+  H       -1.474879     0.000000    -0.847810     1.00    2     0     0     0   E      1.0073
+  H        1.474879     0.000000    -0.847810     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.10925015
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.01427120
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.215520     8.00    1     0     0     0   E     15.9949
+  H       -1.474879     0.000000    -0.862081     1.00    2     0     0     0   E      1.0073
+  H        1.474879    -0.000000    -0.862081     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:17
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:17
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.0984223236 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.000
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.01 SYS:       0.01 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.09  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:18
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.215520     8.00    1     0     1     4   E     15.9949
+  H       -1.474879     0.000000    -0.862081     1.00    2     0     1     2   E      1.0073
+  H        1.474879    -0.000000    -0.862081     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.09842232
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ Read guess orb:  nden=1  nreps= 4  norb=   13  lenmo=     69
+ Read orbital title:  TITLE - SCF Canonical Orbital
+ realmat_invsqrt_iter: iter  1 deviation  0.77680E-05
+ realmat_invsqrt_iter: iter  2 deviation  0.35782E-10
+ realmat_invsqrt_iter: iter  3 deviation  0.22204E-15
+ Initial guess orbitals have been symmetrically orthonormalized
+Orbitals initialization is completed.
+
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =   -113.3911289611
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5859568385      37.8051721226       0.0001439224       0.0012095402    0.0000      0.00
+   2      1    0.000     -75.5859595009      -0.0000026624       0.0000608722       0.0004282904    0.0000      0.00
+   3      2    0.000     -75.5859597349      -0.0000002341       0.0000072776       0.0000459162    0.0000      0.00
+   4      3    0.000     -75.5859597457      -0.0000000108       0.0000041048       0.0000299614    0.0000      0.00
+   5      4    0.000     -75.5859597488      -0.0000000031       0.0000008490       0.0000069456    0.0000      0.00
+ diis is closed at iter =   5
+   6      1    0.000     -75.5859597488      -0.0000000001       0.0000000887       0.0000007154    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.000 S        0.000 S        0.000 S
+
+ Final DeltaE = -5.526601398742059E-011
+ Final DeltaD =  8.872229779082416E-008  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58595975
+   E_ele =               -84.68438207
+   E_nn  =                 9.09842232
+   E_1e  =              -122.48714152
+   E_ne  =              -197.91229077
+   E_kin =                75.42514925
+   E_ee  =                37.80275945
+   E_xc  =                 0.00000000
+   Virial Ratio            2.002132
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.427191       -1.3209867      -0.52981634    
+ Energy of vir-orbs:    A1            4
+           0.26109472        1.2766689        1.8633021        3.1033221    
+
+ Energy of occ-orbs:    B1            1
+          -0.68559131    
+ Energy of vir-orbs:    B1            3
+           0.36035899        1.2067564        2.0248293    
+
+ Energy of occ-orbs:    B2            1
+          -0.47722859    
+ Energy of vir-orbs:    B2            1
+            1.7839781    
+ 
+ Alpha   HOMO energy:      -0.47722859 au     -12.98605626 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26109472 au       7.10475178 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73832331 au      20.09080805 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42719       -1.32099       -0.52982        0.26109        1.27667        1.86330
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322       -0.22978       -0.08575        0.11032        0.06587       -0.04197
+      2 1O|2S0              -0.09577        0.21802        0.07998       -0.03614       -0.09309        0.12637
+      3 1O|3S0               0.03769        0.70970        0.39386       -1.04137       -0.09268        0.16003
+      4 1O|2P0               0.00344       -0.07920        0.44453        0.20772        0.25349        1.01546
+      5 1O|3P0              -0.00643       -0.08987        0.51493        0.45838        0.28563       -1.13207
+      6 2H|1S0              -0.00348        0.16264       -0.18062        0.07436        1.37974       -0.33525
+      7 2H|2S0              -0.00971        0.02897       -0.15144        1.21685       -0.70584       -0.13097
+ 
+         Orbital                 7
+         Energy              3.10332
+         Occ No.             0.00000
+      1 1O|1S0              -0.08667
+      2 1O|2S0               1.63844
+      3 1O|3S0              -1.96907
+      4 1O|2P0              -0.15371
+      5 1O|3P0               0.46241
+      6 2H|1S0               0.37653
+      7 2H|2S0               0.50734
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.68559        0.36036        1.20676        2.02483
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39590        0.30398       -0.19946        1.06606
+      2 1O|3P1               0.36967        0.77792       -0.43774       -1.41446
+      3 2H|1S0              -0.32852        0.04870       -1.36830       -0.23323
+      4 2H|2S0              -0.25746        1.63465        0.96372       -0.68708
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47723        1.78398
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52104       -1.02940
+      2 1O|3P-1             -0.63234        0.96504
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7329
+     2H       0.3664
+     3H       0.3664
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4704
+     2H       0.2352
+     3H       0.2352
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:-.5665E-16 0.3706E-32 -.2387E+01
+   Nucl:0.0000E+00 0.3133E-31 0.0000E+00
+   Totl:   -0.0000     0.0000    -2.3872     2.3872
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585959749
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.110            0.020               0.110
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.11  S
+    Total system  time:          0.02  S
+    Total wall    time:          0.11  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:18
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -2.8290659235
+        H              2.0509539419         -0.0000000000          1.4145329618
+        H             -2.0509539419          0.0000000000          1.4145329618
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.8294569627
+        H              1.8606437487          0.0000000000          1.4147284814
+        H             -1.8606437487          0.0000000000          1.4147284814
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.829457
+  CHECKDATA:GRAD:ERI_GRAD:         1.860644         0.000000         1.414728
+  CHECKDATA:GRAD:ERI_GRAD:        -1.860644         0.000000         1.414728
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.010               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000       -0.0000895685
+     2        0.0000333540       -0.0000000000        0.0000447843
+     3       -0.0000333540       -0.0000000000        0.0000447843
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -0.0000895685
+        H              0.0000333540         -0.0000000000          0.0000447843
+        H             -0.0000333540         -0.0000000000          0.0000447843
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000        -0.000090
+  CHECKDATA:GRAD:TOT_GRAD:         0.000033         0.000000         0.000045
+  CHECKDATA:GRAD:TOT_GRAD:        -0.000033         0.000000         0.000045
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.08  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module grad
+|******************************************************************************|
+ 
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+|---------------------------------------------------------------------|
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task =  True
+
+
+Derivorder = 1
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+Maxforce=10000000000.000000 natom=3
+['$compass', 'title', 'ch2 molecule test run, cc-pvqz', 'basis', '3-21g', 'Geometry', 'O  0.000000000   0.000000000    0.369372944', 'H  0.000000000  -0.783975899   -0.184686472', 'H  0.000000000   0.783975899   -0.184686472', 'End geometry', 'check', 'skeleton', '$end', '$bdfopt', '$end', '$xuanyuan', 'derivscr', '3', '$end', '$scf', 'rhf', '$end', '$grad', '$end']
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O  0.000000000   0.000000000    0.369372944
+H  0.000000000  -0.783975899   -0.184686472
+H  0.000000000   0.783975899   -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+[['bdfmod', 'compass', '0'], ['bdfmod', 'bdfopt', '1'], ['bdfmod', 'xuanyuan', '2'], ['bdfmod', 'scf', '3'], ['bdfmod', 'grad', '4']]
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:18
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ PUNGEOM
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ <Skip coordinate specification and read from .optgeom instead>
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+ Read molecular geometry from punch file
+O        0.000000000000     0.000000000000     0.229936974700
+H       -1.474859219200     0.000000000000    -0.847882874500
+H        1.474859219200     0.000000000000    -0.847882874500
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.229937     8.00    1     0     0     0   E     15.9949
+  H       -1.474859     0.000000    -0.847883     1.00    2     0     0     0   E      1.0073
+  H        1.474859     0.000000    -0.847883     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.10937118
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.01437300
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.215564     8.00    1     0     0     0   E     15.9949
+  H       -1.474859     0.000000    -0.862256     1.00    2     0     0     0   E      1.0073
+  H        1.474859    -0.000000    -0.862256     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.02  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module compass
+|******************************************************************************|
+ 
+Skipping bdfopt input ...
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/xuanyuan.x /tmp/run7334/runXX2.xuanyuan.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module xuanyuan
+    Current time   2026-12-23  12:23:18
+ 
+|******************************************************************************|
+ $xuanyuan                                                                      
+                                          
+ derivscr                                                                       
+                                          
+ $end                                                                           
+                                          
+  Mass polarization term:  F
+ Total nuclear charge :         10.00
+ Nuclear repulsion energy :       9.0978845689 a.u.
+
+ Total number of primitive  basis sets :           21
+ Total number of prim-cart  basis sets :           21
+ Total number of contracted basis sets :           13
+
+  Estimate memory for calculating 2e integrals...
+ Minium memory to calculate ERIs:        0.216 M
+
+[aoint_1e]
+  Calculating one electron integrals ...
+  S T and V integrals ....
+  Dipole and Quadupole integrals ....
+  Finish calculating one electron integrals ...
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Finish calculating 1e integral ...
+ Direct SCF required. Skip 2e integral!
+ Set significant shell pairs!
+ k2 abg analytic primitive kernel and contracted Minkowski bound
+ Timing k2 abg analytic, wall (s):      0.000
+
+ Number of significant pairs:        7
+ Timing caluclate K2 integrals.
+ CPU:       0.00 SYS:       0.00 WALL:       0.00
+ lenk2                   115                    10
+
+ Calculating K2 gradient integrals ...
+
+ use_HILQC F
+       0      72      99     108
+       0      23      33      37
+
+ Num. Contract  Shell pairs :               7
+ Num. Primitive Shell pairs :             108
+
+     108
+      37
+
+ Length of  HILQC_maprieri:              21
+|******************************************************************************|
+ 
+    Total cpu     time:          0.09  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.08  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module xuanyuan
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/scf.x /tmp/run7334/runXX3.scf.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module scf
+    Current time   2026-12-23  12:23:18
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.215564     8.00    1     0     1     4   E     15.9949
+  H       -1.474859     0.000000    -0.862256     1.00    2     0     1     2   E      1.0073
+  H        1.474859    -0.000000    -0.862256     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  [ SCF control ] 
+ $scf
+ rhf
+ guess
+ $end
+ Finegrid                     3                     0
+ 
+  --- PRINT: Information about SCF Calculation --- 
+ ICTRL_FRAGSCF=  0
+ IPRT  =  3
+ IPRTMO=  1
+ MAXITER=  100
+ THRENE= 0.10E-07 THRDEN= 0.50E-05
+ DAMP= 0.00 VSHIFT= 0.00
+ IsXiisEnabled = T
+ XiisId = 7
+ MinXiis =  2    MaxXiis =  8
+ XiisMode = 0
+ IsOrthogonalizeDiisErrorMatrix = T
+ IsSmhEnabled = T
+ SmhVersion = 1
+ SmhEnablingThreshold = 1.00E-03
+ iCHECK=  0
+ iAUFBAU=  1
+ INIGUESS=  4
+ IfMPEC= F
+ IfCOSX= F
+ Occupation number:
+  Without occupation number in input.
+
+ Wave function information ...
+ Total Nuclear charge    :      10
+ Total electrons         :      10
+ ECP-core electrons      :       0
+ Spin multiplicity(2S+1) :       1
+ Num. of alpha electrons :       5
+ Num. of beta  electrons :       5
+ 
+
+ Threshold in dft prescreening ...
+ Thresh_shellvalue_dft :  0.10000E-09
+ ThreshRho     :  0.10000E-11
+
+ 
+  --- END:  Information about SCF Calculation  --- 
+ 
+ The SMH converger is used...
+ Finish scf input!
+
+ DirectHF  T
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ Nuclear repulsion energy =     9.09788457
+ 
+ iniguess                     4                     0
+ 
+
+ Read initial orbitals from user specified file.
+
+ /tmp/run7334/run.inporb
+ File /tmp/run7334/run.inporb does not exist
+ 
+ /tmp/run7334/inporb
+ File /tmp/run7334/inporb does not exist
+ 
+ /home/bsuo/work/bdfherm-wp1fix/optgrad/run.scforb
+ Read guess orb:  nden=1  nreps= 4  norb=   13  lenmo=     69
+ Read orbital title:  TITLE - SCF Canonical Orbital
+ realmat_invsqrt_iter: iter  1 deviation  0.52529E-07
+ realmat_invsqrt_iter: iter  2 deviation  0.17764E-14
+ Initial guess orbitals have been symmetrically orthonormalized
+Orbitals initialization is completed.
+
+ Checking linear dependence in basis set with tolerance of   1.000000E-05
+  No basis set linear dependence detected
+ No. of occupied and virtual orbitals:        5        8
+ [init_smh]
+ sTDA/sTD-DFT parameters:
+ facex =     1.0000
+ alpha =     2.1900
+ beta  =     2.5200
+ 
+ Initial guess energy =   -113.3885639864
+ 
+
+ Start SCF iteration......
+
+
+Iter.   idiis  vshift       SCF Energy            DeltaE          RMSDeltaD          MaxDeltaD      Damping    Times(S) 
+   1      0    0.000     -75.5859597294      37.8026042570       0.0000141013       0.0001383140    0.0000      0.00
+   2      1    0.000     -75.5859597561      -0.0000000267       0.0000051296       0.0000381011    0.0000      0.00
+   3      2    0.000     -75.5859597579      -0.0000000018       0.0000008925       0.0000051578    0.0000      0.00
+ diis is closed at iter =   3
+   4      1    0.000     -75.5859597581      -0.0000000002       0.0000007106       0.0000049025    0.0000      0.00
+ print occ BBS DEBUG 5
+  1.0000  1.0000  1.0000  0.0000  0.0000  0.0000  0.0000  1.0000  0.0000  0.0000
+  0.0000  1.0000  0.0000
+
+  Label              CPU Time        SYS Time        Wall Time
+ SCF iteration time:         0.000 S        0.000 S        0.000 S
+
+ Final DeltaE = -2.029594270425150E-010
+ Final DeltaD =  7.106193985008112E-007  5.000000000000000E-005
+ 
+ Final scf result
+   E_tot =               -75.58595976
+   E_ele =               -84.68384433
+   E_nn  =                 9.09788457
+   E_1e  =              -122.48614512
+   E_ne  =              -197.91112278
+   E_kin =                75.42497766
+   E_ee  =                37.80230079
+   E_xc  =                 0.00000000
+   Virial Ratio            2.002134
+ 
+
+ [Final occupation pattern: ]
+ 
+ Irreps:        A1      A2      B1      B2  
+ 
+ detailed occupation for iden/irep:      1   1
+    1.00 1.00 1.00 0.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   3
+    1.00 0.00 0.00 0.00
+ detailed occupation for iden/irep:      1   4
+    1.00 0.00
+ Alpha       3.00    0.00    1.00    1.00
+ 
+ SCF State symmetry : A1
+
+ [Orbital energies:]
+
+ Energy of occ-orbs:    A1            3
+           -20.427223       -1.3209742      -0.52983463    
+ Energy of vir-orbs:    A1            4
+           0.26107400        1.2766686        1.8633370        3.1033025    
+
+ Energy of occ-orbs:    B1            1
+          -0.68554248    
+ Energy of vir-orbs:    B1            3
+           0.36033222        1.2066559        2.0248000    
+
+ Energy of occ-orbs:    B2            1
+          -0.47723615    
+ Energy of vir-orbs:    B2            1
+            1.7839675    
+ 
+ Alpha   HOMO energy:      -0.47723615 au     -12.98626184 eV  Irrep: B2      
+ Alpha   LUMO energy:       0.26107400 au       7.10418796 eV  Irrep: A1      
+ HOMO-LUMO gap:       0.73831015 au      20.09044980 eV
+ 
+ [Alpha MOs]
+ Frontier orbitals of each irrep:
+ 
+  Symmetry   1 A1      
+ 
+         Orbital                 1              2              3              4              5              6
+         Energy            -20.42722       -1.32097       -0.52983        0.26107        1.27667        1.86334
+         Occ No.             2.00000        2.00000        2.00000        0.00000        0.00000        0.00000
+      1 1O|1S0              -0.98322       -0.22978       -0.08575        0.11032        0.06586       -0.04198
+      2 1O|2S0              -0.09577        0.21802        0.07999       -0.03614       -0.09312        0.12644
+      3 1O|3S0               0.03769        0.70971        0.39389       -1.04125       -0.09250        0.15995
+      4 1O|2P0               0.00344       -0.07920        0.44451        0.20776        0.25358        1.01544
+      5 1O|3P0              -0.00643       -0.08988        0.51490        0.45844        0.28552       -1.13212
+      6 2H|1S0              -0.00348        0.16262       -0.18064        0.07436        1.37970       -0.33539
+      7 2H|2S0              -0.00971        0.02898       -0.15148        1.21678       -0.70592       -0.13090
+ 
+         Orbital                 7
+         Energy              3.10330
+         Occ No.             0.00000
+      1 1O|1S0              -0.08667
+      2 1O|2S0               1.63841
+      3 1O|3S0              -1.96897
+      4 1O|2P0              -0.15376
+      5 1O|3P0               0.46250
+      6 2H|1S0               0.37660
+      7 2H|2S0               0.50726
+ 
+ 
+  Symmetry   2 A2      
+ 
+ 
+  Symmetry   3 B1      
+ 
+         Orbital                 8              9             10             11
+         Energy             -0.68554        0.36033        1.20666        2.02480
+         Occ No.             2.00000        0.00000        0.00000        0.00000
+      1 1O|2P1               0.39589        0.30400       -0.19942        1.06606
+      2 1O|3P1               0.36969        0.77789       -0.43753       -1.41435
+      3 2H|1S0              -0.32850        0.04875       -1.36824       -0.23320
+      4 2H|2S0              -0.25750        1.63453        0.96394       -0.68696
+ 
+ 
+  Symmetry   4 B2      
+ 
+         Orbital                12             13
+         Energy             -0.47724        1.78397
+         Occ No.             2.00000        0.00000
+      1 1O|2P-1             -0.52105       -1.02940
+      2 1O|3P-1             -0.63233        0.96504
+ 
+ 
+ [Mulliken Population Analysis]
+  Atomic charges: 
+     1O      -0.7328
+     2H       0.3664
+     3H       0.3664
+     Sum:    -0.0000
+ 
+ [Lowdin Population Analysis]
+  Atomic charges: 
+     1O      -0.4703
+     2H       0.2352
+     3H       0.2352
+     Sum:    -0.0000
+ 
+ 
+ [Dipole moment: Debye]
+              X          Y          Z         |u|
+   Elec:-.9386E-16 -.6225E-32 -.2387E+01
+   Nucl:0.0000E+00 0.3133E-31 0.0000E+00
+   Totl:   -0.0000     0.0000    -2.3874     2.3874
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:HF:ENERGY:    -75.585959758
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing of SCF calculation                                                       
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.100            0.010               0.110
+ ---------------------------------------------------------------
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.10  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.11  S
+ 
+    Current time   2026-12-23  12:23:18
+    End running module scf
+|******************************************************************************|
+ 
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/grad.x /tmp/run7334/runXX4.grad.inp
+  BDF process        0 of        1 on Serial  
+ BDFH5-CONTEXT: nested-main mode, bdfh5 open skipped (text channel)
+ 
+|******************************************************************************|
+ 
+    Start running module grad
+    Current time   2026-12-23  12:23:19
+ 
+|******************************************************************************|
+ Number of significient shell pairs :        7
+ Estimate memory for direct ERI calculations:           0.227 M
+  Notice: enviroment variable USE_LIBCINT is not set. Disable use libcint!
+
+ IF USE_LIBCINT :    F
+
+ [grad-screen] requested G= T G-only= F stats= F
+ [grad-screen] thresh_grad=  1.0000E-10 primitive scale=  1.0000E-02
+ [grad-screen] requested D= T F= T D scale=  1.0000E-02
+ $grad                                                                          
+                                          
+ $end                                                                           
+                                          
+ Finegrid                     3                    11
+  Switch to Medium grid ...
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Nuclear repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -2.8291132248
+        H              2.0505720481         -0.0000000000          1.4145566124
+        H             -2.0505720481          0.0000000000          1.4145566124
+|--------------------------------------------------------------------------------|
+ 
+ 
+  Calculating SCF energy gradient.
+  Desymmetrize energy weighted density matrix
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 1-electronic integrals                                      
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Number of cartesian primative basis functions :       21
+ If used primative density matrix:  T
+
+ Calculating ERIs contribution to energy gradient.
+
+ [scfdf_grad] this SCF was not density fitted: exact-ERI 2e gradient.
+  [int2e_petite_1st_gradient_screened]
+ Total length of P4 ERIs 1st gradient:                2109
+ Maxium length of a batch of ERI 1st gradient:            1296
+ Maxium length of a batch of dens matrix     :           13122
+ Lenght of eri-grad core                     :           97764
+ If primative density matrix is used         : T
+ Number of OpenMP threads                    :   2
+ ngrad=                     1
+ [grad-screen] effective G=off: primitive-pair density table unavailable; geometric screen retained
+ [grad-screen] effective D= T F= T
+ Esitmate buffer meomory used:        0.0017 GB
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Elec Repulsive contribution
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000         -0.0000000000         -2.8297590937
+        H              1.8601922454          0.0000000000          1.4148795469
+        H             -1.8601922454          0.0000000000          1.4148795469
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:ERI_GRAD:         0.000000         0.000000        -2.829759
+  CHECKDATA:GRAD:ERI_GRAD:         1.860192         0.000000         1.414880
+  CHECKDATA:GRAD:ERI_GRAD:        -1.860192         0.000000         1.414880
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ ---------------------------------------------------------------
+  Timing to calculate 2-electronic integrals Gradients                            
+ 
+  CPU TIME(S)      SYSTEM TIME(S)     WALL TIME(S)
+          0.000            0.000               0.000
+ ---------------------------------------------------------------
+ 
+ Time:   PreRys     Rys    2dint    2dintd   6dint  6dintc  6dints
+wall     0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00  0.0000E+00
+cputime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+systime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+waltime    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00    0.00E+00
+ [grad-screen-live] F quartets tested/dropped:                  28                   0
+ [grad-screen-live] D candidate quartets tested/rejected:                   0                   0
+ [grad-screen-live] D-active primitive rectangle input/output:                   0                   0
+  Gradient calculation is done.
+  Print SCF energy Gradient.
+ BDFH5-EGRAD: mirror write skipped, ierr=                  1001
+  Gradient contribution from Tot-egrad
+     1        0.0000000000        0.0000000000       -0.0000007416
+     2        0.0000016208       -0.0000000000        0.0000003708
+     3       -0.0000016208       -0.0000000000        0.0000003708
+  Sum of gradient contribution from Tot-egrad
+              0.0000000000       -0.0000000000        0.0000000000
+ 
+ 
+|--------------------------------------------------------------------------------|
+          Molecular gradient - Molecular gradient
+ 
+        Atom            X                    Y                    Z
+        O              0.0000000000          0.0000000000         -0.0000007416
+        H              0.0000016208         -0.0000000000          0.0000003708
+        H             -0.0000016208         -0.0000000000          0.0000003708
+|--------------------------------------------------------------------------------|
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:GRAD:TOT_GRAD:         0.000000         0.000000        -0.000001
+  CHECKDATA:GRAD:TOT_GRAD:         0.000002         0.000000         0.000000
+  CHECKDATA:GRAD:TOT_GRAD:        -0.000002         0.000000         0.000000
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.08  S
+    Total system  time:          0.01  S
+    Total wall    time:          0.09  S
+ 
+    Current time   2026-12-23  12:23:19
+    End running module grad
+|******************************************************************************|
+ 
