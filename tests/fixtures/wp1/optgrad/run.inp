@@ -1,0 +1,27 @@
+$COMPASS    
+Title
+ CH2 Molecule test run, cc-pvqz
+Basis
+ 3-21G
+Geometry
+ O  0.000000000   0.000000000    0.369372944
+ H  0.000000000  -0.783975899   -0.184686472
+ H  0.000000000   0.783975899   -0.184686472
+End geometry
+Check
+Skeleton
+$END
+
+$bdfopt
+$end
+
+$XUANYUAN
+$END
+
+$SCF
+RHF
+$END
+
+$grad
+$end
+

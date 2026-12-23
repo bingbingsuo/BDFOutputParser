@@ -11,6 +11,12 @@ import re
 from pathlib import Path
 from typing import Any, Optional
 
+from .derivatives import (
+    has_calibration,
+    parse_forces,
+    parse_hessian,
+    parse_thermo_calibration,
+)
 from .models import (
     AOLabel,
     Atom,
@@ -20,8 +26,10 @@ from .models import (
     EnergyData,
     ExcitedState,
     ExcitedStateFieldSource,
+    ForcesData,
     FrequencyData,
     GeometryData,
+    HessianData,
     IrrepSAO,
     OptimizationData,
     ParseStatus,
@@ -81,6 +89,14 @@ class BDFOutputParser:
 
         thermochemistry = self._extract_thermochemistry(content)
 
+        forces = parse_forces(content)
+        if forces.gradients or forces.max_force is not None:
+            has_data = True
+
+        hessian = parse_hessian(content)
+        if hessian.matrix:
+            has_data = True
+
         tddft_blocks = self._extract_tddft(content)
         if tddft_blocks:
             has_data = True
@@ -108,6 +124,8 @@ class BDFOutputParser:
             tddft_blocks=tddft_blocks,
             optimization=optimization,
             scf=scf,
+            forces=forces,
+            hessian=hessian,
             warnings=warnings,
             errors=errors,
         )
@@ -1248,12 +1266,24 @@ class BDFOutputParser:
         if tr_m:
             translations_rotations = self._extract_number_lines(tr_m.group(0), P.FREQUENCY_LINE)
 
-        # 热力学
+        # 热力学 ("=" 风格优先，UniMoVib ":" 风格兜底)
         zpe = self._match_float(content, P.ZERO_POINT_ENERGY)
+        if zpe is None:
+            zpe = self._match_float(content, P.UNIMOVIB_ZPE)
         thermal = self._match_float(content, P.THERMAL_CORRECTION)
+        if thermal is None:
+            thermal = self._match_float(content, P.UNIMOVIB_THERMAL_ENERGY)
         entropy = self._match_float(content, P.ENTROPY)
         enthalpy = self._match_float(content, P.ENTHALPY)
+        if enthalpy is None:
+            enthalpy = self._match_float(content, P.UNIMOVIB_THERMAL_ENTHALPY)
         gibbs = self._match_float(content, P.GIBBS_FREE_ENERGY)
+        if gibbs is None:
+            gibbs = self._match_float(content, P.UNIMOVIB_THERMAL_GIBBS)
+
+        # 频率校准因子 (UniMoVib)
+        scale_factor = self._match_float(content, P.FREQ_SCALE_FACTOR)
+        scale_tol = self._match_float(content, P.FREQ_SCALE_TOLERANCE)
 
         return FrequencyData(
             frequencies=frequencies,
@@ -1267,6 +1297,8 @@ class BDFOutputParser:
             entropy=entropy,
             enthalpy=enthalpy,
             gibbs_free_energy=gibbs,
+            frequency_scale_factor=scale_factor,
+            scaling_tolerance_cm1=scale_tol,
         )
 
     # =========================================================================
@@ -1279,14 +1311,35 @@ class BDFOutputParser:
         eenthalpy = self._match_float(content, P.THERMO_E_ENTHALPY)
         egibbs = self._match_float(content, P.THERMO_E_GIBBS)
 
-        if all(v is None for v in (ezpe, ethermal, eenthalpy, egibbs)):
+        # UniMoVib "Thermal Contributions to Energies" 区段 (":" 风格) 兜底
+        uni = parse_thermo_calibration(content)
+        if ezpe is None:
+            ezpe = uni.electronic_plus_zpe
+        if ethermal is None:
+            ethermal = uni.electronic_plus_thermal
+        if eenthalpy is None:
+            eenthalpy = uni.electronic_plus_enthalpy
+        if egibbs is None:
+            egibbs = uni.electronic_plus_gibbs
+
+        if all(v is None for v in (ezpe, ethermal, eenthalpy, egibbs)) and \
+                not has_calibration(uni):
             return ThermochemistryData()
 
         return ThermochemistryData(
+            temperature=uni.temperature,
+            pressure=uni.pressure,
             electronic_plus_zpe=ezpe,
             electronic_plus_thermal=ethermal,
             electronic_plus_enthalpy=eenthalpy,
             electronic_plus_gibbs=egibbs,
+            zero_point_energy=uni.zero_point_energy,
+            thermal_correction_energy=uni.thermal_correction_energy,
+            thermal_correction_enthalpy=uni.thermal_correction_enthalpy,
+            thermal_correction_gibbs=uni.thermal_correction_gibbs,
+            molecular_mass_amu=uni.molecular_mass_amu,
+            degeneracy=uni.degeneracy,
+            rotational_symmetry_number=uni.rotational_symmetry_number,
         )
 
     # =========================================================================

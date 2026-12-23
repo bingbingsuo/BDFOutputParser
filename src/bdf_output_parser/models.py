@@ -98,6 +98,8 @@ class FrequencyData(BaseModel):
     entropy: Optional[float] = None
     enthalpy: Optional[float] = None
     gibbs_free_energy: Optional[float] = None
+    frequency_scale_factor: Optional[float] = None   # UniMoVib 频率校准因子 (无因次)
+    scaling_tolerance_cm1: Optional[float] = None    # 校准容差 (cm^-1)
 
     @computed_field
     @property
@@ -123,6 +125,57 @@ class ThermochemistryData(BaseModel):
     electronic_plus_thermal: Optional[float] = None
     electronic_plus_enthalpy: Optional[float] = None
     electronic_plus_gibbs: Optional[float] = None
+    # UniMoVib 热校正分量 (Hartree)
+    zero_point_energy: Optional[float] = None
+    thermal_correction_energy: Optional[float] = None
+    thermal_correction_enthalpy: Optional[float] = None
+    thermal_correction_gibbs: Optional[float] = None
+    # 校准上下文
+    molecular_mass_amu: Optional[float] = None
+    degeneracy: Optional[int] = None
+    rotational_symmetry_number: Optional[int] = None
+
+
+class GradientRow(BaseModel):
+    """单个原子的笛卡尔梯度分量 (a.u.)"""
+    index: int = 0                    # 1-based 原子序号 (无编号时为 0)
+    element: Optional[str] = None
+    x: float
+    y: float
+    z: float
+
+
+class ForcesData(BaseModel):
+    """梯度 / Cartesian Forces 结果 (a.u.)"""
+    max_force: Optional[float] = None
+    rms_force: Optional[float] = None
+    energy: Optional[float] = None    # egrad/pes 等来源附带的电子能量 (Hartree)
+    gradients: list[GradientRow] = []
+    source: Optional[str] = None      # tot_egrad | unimovib_table | egrad | pes | checkdata
+
+    @computed_field
+    @property
+    def n_atoms(self) -> int:
+        return len(self.gradients)
+
+    @computed_field
+    @property
+    def max_gradient_component(self) -> Optional[float]:
+        if not self.gradients:
+            return None
+        return max(max(abs(g.x), abs(g.y), abs(g.z)) for g in self.gradients)
+
+
+class HessianData(BaseModel):
+    """笛卡尔 Hessian (Hartree/Bohr^2)，完整对称 3N×3N 矩阵"""
+    matrix: list[list[float]] = []
+    n_atoms: int = 0
+    source: Optional[str] = None      # hess_file | umv_ffx | checkdata_hess_gs | bdfopt_hessian
+
+    @computed_field
+    @property
+    def n_dof(self) -> int:
+        return len(self.matrix)
 
 
 class CVTransition(BaseModel):
@@ -218,6 +271,8 @@ class BDFParseResult(BaseModel):
     tddft_blocks: list[TDDFTBlock] = []
     optimization: OptimizationData = Field(default_factory=OptimizationData)
     scf: SCFData = Field(default_factory=SCFData)
+    forces: ForcesData = Field(default_factory=ForcesData)
+    hessian: HessianData = Field(default_factory=HessianData)
 
     warnings: list[str] = []
     errors: list[str] = []

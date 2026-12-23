@@ -1,0 +1,711 @@
+#!awk.bdf.output
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+  Could not find mpirun. Set to OpenMP parallization running ...
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/freq
+  BDF_TMPDIR  =  /tmp/run4932
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task = True
+  Fragmp2_task     = False
+
+|---------------------------------------------------------------------|
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+$compass
+title
+h2o freq fixture
+basis
+3-21g
+Geometry
+O 0.000000000 0.000000000 0.369372944
+H 0.000000000 -0.783975899 -0.184686472
+H 0.000000000 0.783975899 -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+solver
+1
+hess
+only
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$resp
+geom
+numinttype
+1
+$end
+Detected bdfopt final Hessian request; appended explicit unimovib module ...
+$compass
+title
+h2o freq fixture
+basis
+3-21g
+Geometry
+O 0.000000000 0.000000000 0.369372944
+H 0.000000000 -0.783975899 -0.184686472
+H 0.000000000 0.783975899 -0.184686472
+End geometry
+check
+skeleton
+$end
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run4932/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:19
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ O       0.00000000      0.00000000      0.36937294
+ H       0.00000000     -0.78397590     -0.18468647
+ H       0.00000000      0.78397590     -0.18468647
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.698014     8.00    1     0     0     0   E     15.9949
+  H        0.000000    -1.481500    -0.349007     1.00    2     0     0     0   E      1.0073
+  H        0.000000     1.481500    -0.349007     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.58089315
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.48860959
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.209404     8.00    1     0     0     0   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.02  S
+    Total system  time:          0.02  S
+    Total wall    time:          0.04  S
+ 
+    Current time   2026-12-23  12:23:19
+    End running module compass
+|******************************************************************************|
+ 
+$bdfopt
+solver
+1
+hess
+only
+$end
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/bdfopt.x /tmp/run4932/runXX1.bdfopt.inp
+  BDF process        0 of        1 on Serial  
+ 
+|******************************************************************************|
+ 
+    Start running module bdfopt
+    Current time   2026-12-23  12:23:19
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.209404     8.00    1     0     1     4   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     1     2   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ 
+ [bdfopt_input]
+ 
+BDFOPT - Electron computation method :  SCF
+ 
+ [bdfopt_input_prt]
+ 
+  Print Level (iprt)          =                     0
+  Solver                      =                    -1
+  MaxCycle                    =                    -1
+  TolGrad                     =  3.000000000000000E-004
+  TolStep                     =  1.200000000000000E-003
+  Opt Method (iopt)           =                     3
+  Coord System (icoord)       =                     0
+  Do Multistate? (imulti)     =                     0
+  Do Line Search? (iline)     =                     1
+  Initial trust radius       =  0.300000000000000     
+  DL-FIND lbfgs_mem          =                    -1
+  DL-FIND dump               =                     1
+  DL-FIND restart            =                    -1
+  DL-FIND maxene             =                    -1
+  DL-FIND maxdump            =                    -1
+  DL-FIND neb_climb_test     =  -1.00000000000000     
+  DL-FIND neb_freeze_test    =  -1.00000000000000     
+  Electron stucture calculation method : SCF  
+ 
+ 
+Warning: since some gradients (especially DFT gradients) are inherently
+         numerically unstable, we only require that the result agrees to
+         the 4th digit, which is enough for geometry optimizations.
+++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:OPTGEOM:           0.0000           0.0000           0.2094
+  CHECKDATA:BDFOPT:OPTGEOM:          -1.4815           0.0000          -0.8376
+  CHECKDATA:BDFOPT:OPTGEOM:           1.4815           0.0000          -0.8376
+++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ [bdfopt_hess]
+ 
+ Start analytical Hessian calculation ...
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =unknown cycle =unknown
+ Do not allow rotation to standard orientation.
+ 
+Derivorder  12 9
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run F bd
+ fopt 9 unknown unknown >> run.out.tmp
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'RESP_GSGRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58580998
+Converge=YES
+
+### JOB TYPE =RESP_GSGRAD###
+Energy= -75.585809978008
+     1        0.0000000000       -0.0000000000       -0.0109188963
+     2        0.0028567724        0.0000000000        0.0054594481
+     3       -0.0028567724        0.0000000000        0.0054594481
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|--------------------------------------------------------------------------------|
+          Molecular Hessian - Analytic Hessian (BDFOPT)
+ 
+                      1              2              3              4              5              6
+       1   0.7609601413   0.0000000000   0.0000000000  -0.3804800706   0.0000000000  -0.2725818252
+       2   0.0000000000  -0.0104285475   0.0000000000   0.0000000000   0.0052142737   0.0000000000
+       3   0.0000000000   0.0000000000   0.4351090674  -0.1929375908   0.0000000000  -0.2175545337
+       4  -0.3804800706   0.0000000000  -0.1929375908   0.4154317871   0.0000000000   0.2327597078
+       5   0.0000000000   0.0052142737   0.0000000000   0.0000000000  -0.0035712865   0.0000000000
+       6  -0.2725818252   0.0000000000  -0.2175545337   0.2327597085   0.0000000000   0.2041340165
+       7  -0.3804800706   0.0000000000   0.1929375908  -0.0349517164   0.0000000000   0.0398221170
+       8   0.0000000000   0.0052142737   0.0000000000   0.0000000000  -0.0016429872   0.0000000000
+       9   0.2725818252   0.0000000000  -0.2175545337  -0.0398221167   0.0000000000   0.0134205172
+ 
+                      7              8              9
+       1  -0.3804800706   0.0000000000   0.2725818252
+       2   0.0000000000   0.0052142737   0.0000000000
+       3   0.1929375908   0.0000000000  -0.2175545337
+       4  -0.0349517164   0.0000000000  -0.0398221167
+       5   0.0000000000  -0.0016429872   0.0000000000
+       6   0.0398221170   0.0000000000   0.0134205172
+       7   0.4154317871   0.0000000000  -0.2327597078
+       8   0.0000000000  -0.0035712865   0.0000000000
+       9  -0.2327597085   0.0000000000   0.2041340165
+ 
+|--------------------------------------------------------------------------------|
+ 
+ 
+ Warning: since some Hessians (especially DFT Hessians) are inherently numerical
+ ly unstable,
+ we only require that the result agrees to the 4th digit,
+ which is enough for thermochemistry.
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:HESSIAN:           0.7610           0.0000           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000          -0.0104           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000           0.0000           0.4351
+  CHECKDATA:BDFOPT:HESSIAN:          -0.3805           0.0000          -0.1929
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000           0.0052           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:          -0.2726           0.0000          -0.2176
+  CHECKDATA:BDFOPT:HESSIAN:          -0.3805           0.0000           0.1929
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000           0.0052           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.2726           0.0000          -0.2176
+  CHECKDATA:BDFOPT:HESSIAN:          -0.3805           0.0000          -0.2726
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000           0.0052           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:          -0.1929           0.0000          -0.2176
+  CHECKDATA:BDFOPT:HESSIAN:           0.4154           0.0000           0.2328
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000          -0.0036           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.2328           0.0000           0.2041
+  CHECKDATA:BDFOPT:HESSIAN:          -0.0350           0.0000           0.0398
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000          -0.0016           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:          -0.0398           0.0000           0.0134
+  CHECKDATA:BDFOPT:HESSIAN:          -0.3805           0.0000           0.2726
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000           0.0052           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.1929           0.0000          -0.2176
+  CHECKDATA:BDFOPT:HESSIAN:          -0.0350           0.0000          -0.0398
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000          -0.0016           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:           0.0398           0.0000           0.0134
+  CHECKDATA:BDFOPT:HESSIAN:           0.4154           0.0000          -0.2328
+  CHECKDATA:BDFOPT:HESSIAN:           0.0000          -0.0036           0.0000
+  CHECKDATA:BDFOPT:HESSIAN:          -0.2328           0.0000           0.2041
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+ 
+ Preparing UniMoVib thermochemistry input...
+ 
+  UniMoVib input prepared: run.unimovib.input
+  UniMoVib data prepared:  run.umv
+ CHECKDATA: UniMoVib input prepared successfully!
+|******************************************************************************|
+ 
+    Total cpu     time:          0.00  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.79  S
+ 
+    Current time   2026-12-23  12:23:20
+    End running module bdfopt
+|******************************************************************************|
+ 
+Skipping xuanyuan after bdfopt; waiting for explicit unimovib module ...
+Skipping scf after bdfopt; waiting for explicit unimovib module ...
+Skipping resp after bdfopt; waiting for explicit unimovib module ...
+$unimovib
+$end
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/unimovib.x /tmp/run4932/runXX5.unimovib.inp
+  BDF process        0 of        1 on Serial  
+ 
+|******************************************************************************|
+ 
+    Start running module unimovib
+    Current time   2026-12-23  12:23:20
+ 
+|******************************************************************************|
+ =======================================================================================================================
+       _/     _/                _/     _/            _/     _/
+      _/     _/            _/  _/|  _/_/            _/     _/  _/  _/        UniMoVib:          A unified interface for
+     _/     _/   _/_/_/       _/ |_/ _/   _/_/_/   _/     _/      _/           molecular harmonic vibrational frequency
+    _/     _/  _/    _/  _/  _/  _/ _/  _/    _/  _/     _/  _/  _/_/_/        calculations.
+   _/     _/  _/    _/  _/  _/     _/  _/    _/  _/    _/   _/  _/   _/
+  _/     _/  _/    _/  _/  _/     _/  _/    _/   _/  _/    _/  _/   _/       Ver. 1.5.4, May 15, 2026
+   _/_/_/   _/    _/  _/  _/     _/   _/_/_/     _/_/     _/  _/_/_/         https://github.com/zorkzou/UniMoVib
+ =======================================================================================================================
+
+
+ Data Format:     UniMoVib
+ MOLDEN file:     run-freq.molden
+ FCHK file:       run.umv
+
+
+ Cartesian coordinates (Angstrom)
+ ------------------------------------------------------------------------------------------------------------
+   No.   Atom    ZA                 X             Y             Z                Mass               IR charge
+ ------------------------------------------------------------------------------------------------------------
+     1    O       8            0.00000000    0.00000000    0.11081188           15.99491000           -0.8858
+     2    H       1           -0.78397590    0.00000000   -0.44324753            1.00727647            0.4429
+     3    H       1            0.78397590    0.00000000   -0.44324753            1.00727647            0.4429
+ ------------------------------------------------------------------------------------------------------------
+ Reference of IR charge:
+ A. Milani, M. Tommasini, C. Castiglioni, Theor. Chem. Acc. 131, 1139 (2012).
+
+
+ <<< POINT GROUP SYMMETRY >>>
+ Electronic Wavefunctions      :  C2v 
+ Nuclear & Total Wavefunctions :  C2v 
+
+
+ ************************************
+ ***  Properties of Normal Modes  ***
+ ************************************
+
+ Results of vibrations:
+ Normal frequencies (cm^-1), reduced masses (AMU), force constants (mDyn/A), IR intensities (km/mol)
+
+                                                   1                                 2                                 3
+          Irreps                                  A1                                A1                                B2
+     Frequencies                           1764.0437                         3889.6628                         4040.3039
+  Reduced masses                              1.0900                            1.0373                            1.0861
+ Force constants                              1.9985                            9.2462                           10.4463
+  IR intensities                             86.1770                            0.2462                           14.1961
+        Atom  ZA               X         Y         Z             X         Y         Z             X         Y         Z
+           1   8         0.00000   0.00000   0.07430       0.00000   0.00000  -0.04473      -0.07254   0.00000   0.00000
+           2   1         0.38629   0.00000  -0.58993       0.61065   0.00000   0.35512       0.57593   0.00000   0.40703
+           3   1        -0.38629   0.00000  -0.58993      -0.61065   0.00000   0.35512       0.57593   0.00000  -0.40703
+
+ Results of translations and rotations:
+
+                                                   1                                 2                                 3
+          Irreps                                  B2                                B1                                A1
+     Frequencies                              0.0210                           -0.0121                            0.0000
+  Reduced masses                              6.0032                            6.0032                            6.0032
+ Force constants                              0.0000                           -0.0000                            0.0000
+  IR intensities                              0.0000                            0.0000                            0.0000
+        Atom  ZA               X         Y         Z             X         Y         Z             X         Y         Z
+           1   8         0.57735   0.00000   0.00000       0.00000   0.57735   0.00000       0.00000   0.00000   0.57735
+           2   1         0.57735   0.00000   0.00000       0.00000   0.57735   0.00000       0.00000   0.00000   0.57735
+           3   1         0.57735   0.00000   0.00000       0.00000   0.57735   0.00000       0.00000   0.00000   0.57735
+
+                                                   4                                 5                                 6
+          Irreps                                  B1                                A2                                B2
+     Frequencies                           -392.4518                         -224.9143                         -287.0010
+  Reduced masses                              1.1252                            1.0073                            1.0408
+ Force constants                             -0.1021                           -0.0300                           -0.0505
+  IR intensities                            427.5229                            0.0000                          131.3717
+        Atom  ZA               X         Y         Z             X         Y         Z             X         Y         Z
+           1   8         0.00000   0.08871   0.00000       0.00000   0.00000   0.00000      -0.04729   0.00000   0.00000
+           2   1         0.00000  -0.70432   0.00000       0.00000   0.70711   0.00000       0.37550   0.00000  -0.59823
+           3   1         0.00000  -0.70432   0.00000       0.00000  -0.70711   0.00000       0.37550   0.00000   0.59823
+
+ +++++++++++++++++++++++++++++++++++++++ DATA CHECK ++++++++++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:NVIB:              3
+  CHECKDATA:BDFOPT:FREQ:           1764.0             86.2              0.0             0.00
+  CHECKDATA:BDFOPT:FREQ:           3889.7              0.2              0.0             0.00
+  CHECKDATA:BDFOPT:FREQ:           4040.3             14.2              0.0             0.00
+ +++++++++++++++++++++++++++++++++++++ END DATA CHECK ++++++++++++++++++++++++++++++++++++++
+
+
+ *********************************************
+ ***   Thermal Contributions to Energies   ***
+ *********************************************
+
+ Molecular mass            :        18.009463    AMU
+ Electronic total energy   :       -75.585810    Hartree
+ Degeneracy of state       :         1
+ Scaling factor of Freq.   :         1.000000
+ Tolerance of scaling      :         0.000000    cm^-1
+ Rotational entropy        :         RRHO
+ Rotational symmetry number:         2
+ The C2v  point group is used to calculate rotational entropy.
+
+ Principal axes and moments of inertia in atomic units:
+                                     1                   2                   3
+     Eigenvalues --                  1.961418            4.421624            6.383042
+           X                         1.000000            0.000000            0.000000
+           Y                         0.000000            0.000000            1.000000
+           Z                         0.000000            1.000000            0.000000
+
+ Rotational temperatures            44.158776           19.588687           13.569362    Kelvin
+ Rot. constants A, B, C             30.691923           13.614835            9.431190    cm^-1
+                                   920.120693          408.162492          282.739976    GHz
+
+
+ #   1    Temperature =       298.15000 Kelvin         Pressure =         1.00000 Atm
+ ====================================================================================
+
+ Thermal correction energies                              Hartree            kcal/mol
+ Zero-point Energy                          :            0.022085           13.858284
+ Thermal correction to Energy               :            0.024919           15.636754
+ Thermal correction to Enthalpy             :            0.025863           16.229240
+ Thermal correction to Gibbs Free Energy    :            0.004470            2.804868
+
+ Sum of electronic and zero-point Energies  :          -75.563725
+ Sum of electronic and thermal Energies     :          -75.560891
+ Sum of electronic and thermal Enthalpies   :          -75.559947
+ Sum of electronic and thermal Free Energies:          -75.581340
+ ====================================================================================
+
+ +++++++++++++++++++++++++++++++++++++++ DATA CHECK ++++++++++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:THERMO:             13.86           15.64           16.23            2.80
+ +++++++++++++++++++++++++++++++++++++ END DATA CHECK ++++++++++++++++++++++++++++++++++++++
+HDF5-DIAG: Error detected in HDF5 (1.12.3) thread 0:
+  #000: /tmp/hdf5-src-1123/src/H5F.c line 619 in H5Fopen(): unable to open file
+    major: File accessibility
+    minor: Unable to open file
+  #001: /tmp/hdf5-src-1123/src/H5VLcallback.c line 3522 in H5VL_file_open(): open failed
+    major: Virtual Object Layer
+    minor: Can't open object
+  #002: /tmp/hdf5-src-1123/src/H5VLcallback.c line 3351 in H5VL__file_open(): open failed
+    major: Virtual Object Layer
+    minor: Can't open object
+  #003: /tmp/hdf5-src-1123/src/H5VLnative_file.c line 97 in H5VL__native_file_open(): unable to open file
+    major: File accessibility
+    minor: Unable to open file
+  #004: /tmp/hdf5-src-1123/src/H5Fint.c line 1974 in H5F_open(): file locking flag values don't match
+    major: File accessibility
+    minor: Unable to initialize object
+
+ Warning: UniMoVib failed to write BDF HDF5 frequency results, ierr=1
+
+
+ ******************************
+ ***  Gradient Information  ***
+ ******************************
+
+ Cartesian gradients (a.u.)
+ --------------------------------------------------------------------
+   No.   Atom    ZA                 X             Y             Z
+ --------------------------------------------------------------------
+     1    O       8            0.00000000    0.00000000   -0.01091890
+     2    H       1            0.00285677    0.00000000    0.00545945
+     3    H       1           -0.00285677    0.00000000    0.00545945
+ --------------------------------------------------------------------
+
+ Displacements for the next step (Angstrom)
+ --------------------------------------------------------------------
+   No.   Atom    ZA                 X             Y             Z
+ --------------------------------------------------------------------
+     1    O       8            0.00000000    0.00000000    0.00000000
+     2    H       1           -0.00000000    0.00000000   -0.00000000
+     3    H       1           -0.00000000    0.00000000    0.00000000
+ --------------------------------------------------------------------
+
+ Convergence of gradients
+ --------------------------------------------------------------------
+             Item                 Value     Tolerance      Converged?
+ --------------------------------------------------------------------
+         Max step              0.000000      0.003200            Yes
+         RMS step              0.000000      0.002000            Yes
+         Max grad              0.010919      0.000800             No
+         RMS grad              0.004657      0.000500             No
+     Expected d-E              9.60E-25      1.00E-06            Yes
+ --------------------------------------------------------------------
+
+ This geometry may be not a stationary point.
+
+ +++++++++++++++++++++++++++++++++++++++ DATA CHECK ++++++++++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:CONVERGE:        0.000000        0.000000        0.010919        0.004657
+  CHECKDATA:BDFOPT:CONVERGE:        0.96D-24
+ +++++++++++++++++++++++++++++++++++++ END DATA CHECK ++++++++++++++++++++++++++++++++++++++
+
+
+ UniMoVib job terminated correctly! Wed Dec 23 12:23:20 2026
+
+
+
+|******************************************************************************|
+ 
+    Total cpu     time:          0.00  S
+    Total system  time:          0.00  S
+    Total wall    time:          0.00  S
+ 
+    Current time   2026-12-23  12:23:20
+    End running module unimovib
+|******************************************************************************|
+ 
+/tmp/run4932 /home/bsuo/work/bdfherm-wp1fix/freq
+ Warning! Removing scratch files. If you would like to keep scratch files for restaring. Please use -keeptmpdir
+Total wall time           1.21 Seconds
+You should check your OUTFILE name, neither .bdflog or .bdfout!
+/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsummary.py\bdf_summary\\RHF/3-21G\\0,1\\O,0.0000000000,0.0000000000,0.2094041106\H,-1.4814997374,0.0000000000,-0.8376164424\H,1.4814997374,-0.0000000000,-0.8376164424\\RHF=GEOM\\
+Congratulations! BDF normal termination

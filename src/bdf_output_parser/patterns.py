@@ -342,3 +342,125 @@ SAO_POINT_GROUP = re.compile(
 SAO_NBASIS = re.compile(
     r'Total\s+number\s+of\s+basis\s+functions:\s+(\d+)', re.IGNORECASE
 )
+
+# =============================================================================
+# WP1 — Forces (梯度/力) / Hessian / freq-thermo 校准 (UniMoVib + BDFOPT)
+# =============================================================================
+
+# 力: " Cartesian Forces:  Max       0.01091890  RMS       0.00306126" (a.u.)
+FORCES_MAX_RMS = re.compile(
+    rf'Cartesian\s+Forces:\s+Max\s+({_FLOAT})\s+RMS\s+({_FLOAT})',
+    re.IGNORECASE,
+)
+
+# CHECKDATA 梯度行 (6 位小数):
+#   "CHECKDATA:GRAD:GS:  0.000000  0.000000  -0.010919"
+#   "CHECKDATA:GRAD:TOT_GRAD:  0.000000  0.000000  -0.010919"
+# 注意: ERI_GRAD 是分量贡献而非总梯度，不在此列。
+GRAD_CHECKDATA_ROW = re.compile(
+    rf'CHECKDATA:GRAD:(?:GS|TOT_GRAD):\s+({_FLOAT})\s+({_FLOAT})\s+({_FLOAT})'
+)
+
+# 全精度梯度块标题 (out.tmp): " Gradient contribution from Tot-egrad"
+GRAD_TOT_EGRAD_HEADER = re.compile(
+    r'Gradient\s+contribution\s+from\s+Tot-egrad', re.IGNORECASE
+)
+
+# UniMoVib 梯度表标题 (drv.log): " Cartesian gradients (a.u.)"
+GRAD_TABLE_HEADER = re.compile(
+    r'Cartesian\s+gradients\s*\(a\.u\.\)', re.IGNORECASE
+)
+
+# egrad 文件: "ENERGY=  -75.585809978008" / "GRADIENT"
+EGRAD_ENERGY = re.compile(rf'^\s*ENERGY\s*=\s*({_FLOAT})\s*$', re.MULTILINE)
+
+# pes 轨迹文件: " Energy=  -75.58595976"
+PES_ENERGY = re.compile(rf'^\s*Energy\s*=\s*({_FLOAT})\s*$', re.MULTILINE)
+
+# CHECKDATA Hessian 行 (块内 3 列):
+#   out.tmp: "CHECKDATA:HESS:GS:  0.760960  0.000000  0.000000"
+HESS_CHECKDATA_ROW = re.compile(
+    rf'CHECKDATA:HESS:GS:\s+({_FLOAT})\s+({_FLOAT})\s+({_FLOAT})'
+)
+
+# drv.log: "CHECKDATA:BDFOPT:HESSIAN:  0.7610  0.0000  0.0000"
+HESS_BDFOPT_ROW = re.compile(
+    rf'CHECKDATA:BDFOPT:HESSIAN:\s+({_FLOAT})\s+({_FLOAT})\s+({_FLOAT})'
+)
+
+# run.hess 文件头: 单独一行的 "HESSIAN"
+HESS_FILE_HEADER = re.compile(r'^\s*HESSIAN\s*$', re.MULTILINE)
+
+# run.umv (UniMoVib fchk) 段头: 单独一行的 "FFX"
+UMV_FFX_HEADER = re.compile(r'^\s*FFX\s*$', re.MULTILINE)
+
+# UniMoVib 数据段边界关键字 (行首单独出现)
+UMV_SECTION_END = re.compile(r'^\s*(?:APT|NODPR|GRD|END)\s*$', re.MULTILINE)
+
+# --- freq/thermo 校准 (UniMoVib Thermal Contributions) ---
+
+THERMO_TEMPERATURE = re.compile(
+    rf'Temperature\s*=\s*({_FLOAT})\s*Kelvin', re.IGNORECASE
+)
+THERMO_PRESSURE = re.compile(
+    rf'Pressure\s*=\s*({_FLOAT})\s*Atm', re.IGNORECASE
+)
+THERMO_MOLAR_MASS = re.compile(
+    rf'Molecular\s+mass\s*:\s*({_FLOAT})\s+AMU', re.IGNORECASE
+)
+THERMO_DEGENERACY = re.compile(
+    r'Degeneracy\s+of\s+state\s*:\s*(\d+)', re.IGNORECASE
+)
+THERMO_SYMMETRY_NUMBER = re.compile(
+    r'Rotational\s+symmetry\s+number\s*:\s*(\d+)', re.IGNORECASE
+)
+
+# 频率校准因子: " Scaling factor of Freq.   :         1.000000"
+FREQ_SCALE_FACTOR = re.compile(
+    rf'Scaling\s+factor\s+of\s+Freq\.?\s*:\s*({_FLOAT})', re.IGNORECASE
+)
+FREQ_SCALE_TOLERANCE = re.compile(
+    rf'Tolerance\s+of\s+scaling\s*:\s*({_FLOAT})', re.IGNORECASE
+)
+
+# 热校正 (":" 格式, Hartree 列在前):
+#   "Zero-point Energy                          :            0.022085           13.858284"
+UNIMOVIB_ZPE = re.compile(
+    rf'Zero-point\s+Energy\s*:\s*({_FLOAT})', re.IGNORECASE
+)
+UNIMOVIB_THERMAL_ENERGY = re.compile(
+    rf'Thermal\s+correction\s+to\s+Energy\s*:\s*({_FLOAT})', re.IGNORECASE
+)
+UNIMOVIB_THERMAL_ENTHALPY = re.compile(
+    rf'Thermal\s+correction\s+to\s+Enthalpy\s*:\s*({_FLOAT})', re.IGNORECASE
+)
+UNIMOVIB_THERMAL_GIBBS = re.compile(
+    rf'Thermal\s+correction\s+to\s+Gibbs\s+Free\s+Energy\s*:\s*({_FLOAT})',
+    re.IGNORECASE,
+)
+
+# 电子能量 + 热校正之和 (":" 格式):
+#   "Sum of electronic and zero-point Energies  :          -75.563725"
+SUM_ELECTRONIC_ZPE = re.compile(
+    rf'Sum\s+of\s+electronic\s+and\s+zero-point\s+Energies\s*:\s*({_FLOAT})',
+    re.IGNORECASE,
+)
+SUM_ELECTRONIC_THERMAL = re.compile(
+    rf'Sum\s+of\s+electronic\s+and\s+thermal\s+Energies\s*:\s*({_FLOAT})',
+    re.IGNORECASE,
+)
+SUM_ELECTRONIC_ENTHALPY = re.compile(
+    rf'Sum\s+of\s+electronic\s+and\s+thermal\s+Enthalpies\s*:\s*({_FLOAT})',
+    re.IGNORECASE,
+)
+SUM_ELECTRONIC_GIBBS = re.compile(
+    rf'Sum\s+of\s+electronic\s+and\s+thermal\s+Free\s+Energies\s*:\s*({_FLOAT})',
+    re.IGNORECASE,
+)
+
+# UniMoVib 热化学区段 (从标题横幅到下一个 DATA CHECK / 下一模块为止)
+UNIMOVIB_THERMO_SECTION = re.compile(
+    r'Thermal\s+Contributions\s+to\s+Energies.*?'
+    r'(?=DATA\s+CHECK|Gradient\s+Information|Start\s+running\s+module|\Z)',
+    re.IGNORECASE | re.DOTALL,
+)

@@ -11,11 +11,22 @@ from .reporters.markdown import MarkdownReporter
 from .classifier import OrbitalClassifier, classify_with_symmetry
 from .symmetry import is_abelian, recommend_subgroup
 from .core_state import BDFCoreStateInspector
+from .derivatives import (
+    extract_gradient_blocks,
+    parse_forces,
+    parse_hess_file,
+    parse_hess_text,
+    parse_hessian,
+    parse_thermo_calibration,
+)
 from .models import (
     AOLabel,
     BDFParseResult,
     BDFUnifiedResult,
     ConsistencyWarning,
+    ForcesData,
+    GradientRow,
+    HessianData,
     IrrepClassification,
     IrrepSAO,
     OrbitalClassification,
@@ -46,10 +57,19 @@ __all__ = [
     "classify_with_symmetry",
     "is_abelian",
     "recommend_subgroup",
+    "extract_gradient_blocks",
+    "parse_forces",
+    "parse_hess_file",
+    "parse_hess_text",
+    "parse_hessian",
+    "parse_thermo_calibration",
     "AOLabel",
     "BDFParseResult",
     "BDFUnifiedResult",
     "ConsistencyWarning",
+    "ForcesData",
+    "GradientRow",
+    "HessianData",
     "IrrepClassification",
     "IrrepSAO",
     "OrbitalClassification",

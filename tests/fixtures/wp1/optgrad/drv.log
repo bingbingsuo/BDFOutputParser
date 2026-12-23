@@ -1,0 +1,979 @@
+#!awk.bdf.output
+====================== BDF version information ============================
+BDF_VERSION_FORMAT=2
+BDF_VERSION_SCHEMA=BDFBuildProvenance-v1.0
+
+[source]
+git_version=hikun-align-157of160-20261108
+git_commit=8b6acb91214315b44aba5dcbca8d87170ec19e77
+git_short_hash=8b6acb912
+git_tag=hikun-align-157of160-20261108
+git_describe=hikun-align-157of160-20261108-454-g8b6acb912
+git_dirty=true
+git_commit_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+
+[build]
+build_time_utc=2026-12-22T15:22:22Z
+build_host=3975WX-7900XTX
+build_system=Linux
+build_kernel=5.14.0-570.25.1.el9_6.x86_64
+build_arch=x86_64
+cmake_version=3.26.5
+cmake_build_type=release
+cmake_install_prefix=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+bdfhome=/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+cmake_system_name=Linux
+cmake_system_processor=x86_64
+
+[compiler]
+fortran_id=IntelLLVM
+fortran_version=2025.2.0
+fortran_path=/opt/intel/oneapi/compiler/2025.2/bin/ifx
+c_id=IntelLLVM
+c_version=2025.2.0
+c_path=/opt/intel/oneapi/compiler/2025.2/bin/icx
+cxx_id=IntelLLVM
+cxx_version=2025.2.0
+cxx_path=/opt/intel/oneapi/compiler/2025.2/bin/icpx
+
+[flags]
+fortran_flags= -assum byterecl -fPIC -i8 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1 -DLIBXC_MAJOR_VERSION=7  -D_WITHLIBXC_ -fpp -O2
+c_flags= -fPIC -Wall  -m64 -D_I8_ -DHAS_LIB_NLOPT=1 -DENABLES_SECSCF=1 -DHAS_SECUTILITY=1 -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=1  -DMKL_ILP64 -O2
+cxx_flags= -fPIC -Wall -Werror=mismatched-new-delete  -m64 -D_I8_ -DHAS_LIB_NLOPT=true -DENABLES_SECSCF=true -DHAS_SECUTILITY=true -DUSING_DEVELOPMENT_BRANCH_OF_SECSCF=true -Werror=narrowing  -DMKL_ILP64 -O2
+integer_model=fortran-default-integer-64
+enable_64bit_integers=ON
+
+[features]
+hdf5=ON
+hdf5_version=1.12.3
+hdf5_include_dirs=/home/bsuo/libs/hdf5-1.12.3/include
+hdf5_libraries=hdf5-shared
+hdf5_root=/home/bsuo/libs/hdf5-1.12.3
+mkl=ON
+mkl_thread_layer=Sequential
+openblas=False
+openblas_library=
+openmp=True
+openmp_found=TRUE
+libxc=1
+dlfind_library=/home/bsuo/work/bdf-pkg-full/build/lib/libdlf.a
+use_system_dlfind=OFF
+
+[legacy]
+git_log=8b6acb912 (HEAD -> dev-bsuo, origin/master, origin/dev-bsuo, origin/HEAD, master) merge: docs/ddcosmo-annot-20261222 (taskboard #38, pending#15 execution item A: ddCOSMO guard-exposure promotion annotations, zero behavior change; Leonard 2026-12-22 implementation order) -- [bdfherm]
+===========================================================================
+  Could not find mpirun. Set to OpenMP parallization running ...
+
+
+  BDFHOME     =  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full
+  BDF_WORKDIR =  /home/bsuo/work/bdfherm-wp1fix/optgrad
+  BDF_TMPDIR  =  /tmp/run7334
+  BDFTASK     =  run
+
+  BDF parallel running information ...
+  BDF_MASTER_NODE 3975WX-7900XTX
+  BDF_MPIROOT =  None
+  Total number of computational nodes   = 1
+  Number of processes per node          = 1
+  Number of openmp threads per process  = 2
+
+
+  Singlepoint_task = True
+  Fragmp2_task     = False
+
+|---------------------------------------------------------------------|
+Detected geometric derivative task; set xuanyuan derivscr 3 ...
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O 0.000000000 0.000000000 0.369372944
+H 0.000000000 -0.783975899 -0.184686472
+H 0.000000000 0.783975899 -0.184686472
+End geometry
+check
+skeleton
+$end
+$bdfopt
+$end
+$xuanyuan
+derivscr
+3
+$end
+$scf
+rhf
+$end
+$grad
+$end
+$compass
+title
+ch2 molecule test run, cc-pvqz
+basis
+3-21g
+Geometry
+O 0.000000000 0.000000000 0.369372944
+H 0.000000000 -0.783975899 -0.184686472
+H 0.000000000 0.783975899 -0.184686472
+End geometry
+check
+skeleton
+$end
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/compass.x /tmp/run7334/runXX0.compass.inp
+  BDF process        0 of        1 on Serial  
+ 
+|******************************************************************************|
+ 
+    Start running module compass
+    Current time   2026-12-23  12:23:14
+ 
+|******************************************************************************|
+
+ ++++++++++ Reading compass input ++++++++++++++++++
+ TITLE
+ BASIS
+ Input Basis set is 3-21G
+ Spherical GTO 5d,7f
+ GEOMETRY
+ O       0.00000000      0.00000000      0.36937294
+ H       0.00000000     -0.78397590     -0.18468647
+ H       0.00000000      0.78397590     -0.18468647
+ Number of atoms:        3
+ CHECK
+ SKELETON
+ $END
+ ++++++++++ End of reading compass input +++++++++++++
+
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000     0.000000     0.698014     8.00    1     0     0     0   E     15.9949
+  H        0.000000    -1.481500    -0.349007     1.00    2     0     0     0   E      1.0073
+  H        0.000000     1.481500    -0.349007     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+  End of reading atomic basis sets ..
+ Printing basis sets for checking ....
+
+ Atomic label:  O    8
+ Maximum L  1 6s3p ----> 3s2p NBF =   9
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+           322.037000   0.192063E+03    0.059239    0.000000    0.000000
+            48.430800   0.463827E+02    0.351500    0.000000    0.000000
+            10.420600   0.146533E+02    0.707658    0.000000    0.000000
+             7.402940   0.113388E+02    0.000000   -0.404454    0.000000
+             1.576200   0.355405E+01    0.000000    1.221562    0.000000
+             0.373684   0.120752E+01    0.000000    0.000000    1.000000
+ #--->p function
+      Exp Coef          Norm Coef       Con Coef
+             7.402940   0.356238E+02    0.244586    0.000000
+             1.576200   0.515227E+01    0.853955    0.000000
+             0.373684   0.852344E+00    0.000000    1.000000
+ 
+
+ Atomic label:  H    1
+ Maximum L  0 3s ----> 2s NBF =   2
+ #--->s function
+      Exp Coef          Norm Coef       Con Coef
+             5.447178   0.900832E+01    0.156285    0.000000
+             0.824547   0.218613E+01    0.904691    0.000000
+             0.183192   0.707447E+00    0.000000    1.000000
+ 
+ 
+
+ Molecular center of mass
+         0.00000000     0.00000000     0.58089315
+
+ Molecular center of nuclear charge
+         0.00000000     0.00000000     0.48860959
+ [molesym]
+ 
+ Auto decide molecular point group! Rotate coordinates into standard orientation!
+ Threshold= 0.10000E-08 0.10000E-11 0.10000E-03
+ 
+ zgeomsort being called!
+gsym: C02V, noper=    4
+ Exiting zgeomsort....
+ Representation generated
+  Binary group is observed ...
+  Point group name C(2V)   
+  User set point group as C(2V)   
+  Largest Abelian Subgroup C(2V)                        4
+ Representation generated
+ C|2|V|                     2
+ Symmetry check OK
+ Molecule has been symmetrized
+  Number of symmery unique centers:                      2
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.209404     8.00    1     0     0     0   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ rep A1       * A1       = A1                           1
+ rep A1       * A2       = A2                           1
+ rep A1       * B1       = B1                           1
+ rep A1       * B2       = B2                           1
+ rep A2       * A2       = A1                           1
+ rep A2       * B1       = B2                           1
+ rep A2       * B2       = B1                           1
+ rep B1       * B1       = A1                           1
+ rep B1       * B2       = A2                           1
+ rep B2       * B2       = A1                           1
+Number of irreps:    4
+IRREP:   3   4   1
+DIMEN:   1   1   1
+
+ Irreps of multipole moment operators ...
+ Operator  Component    Irrep       Row
+  Dipole       x           B1          1
+  Dipole       y           B2          1
+  Dipole       z           A1          1
+  Quadpole     xx          A1          1
+  Quadpole     xy          A2          1
+  Quadpole     yy          A1          1
+  Quadpole     xz          B1          1
+  Quadpole     yz          B2          1
+  Quadpole     zz          A1          1
+ 
+ Print Multiplication table of irreps
+ A1   *A1   =A1   ;  A2   *A1   =A2   ;  B1   *A1   =B1   ;  B2   *A1   =B2   ; 
+ A1   *A2   =A2   ;  A2   *A2   =A1   ;  B1   *A2   =B2   ;  B2   *A2   =B1   ; 
+ A1   *B1   =B1   ;  A2   *B1   =B2   ;  B1   *B1   =A1   ;  B2   *B1   =A2   ; 
+ A1   *B2   =B2   ;  A2   *B2   =B1   ;  B1   *B2   =A2   ;  B2   *B2   =A1   ; 
+ 
+ Generate symmetry adapted orbital ...
+ Print Multab
+  1  2  3  4
+  2  1  4  3
+  3  4  1  2
+  4  3  2  1
+
+|--------------------------------------------------|
+          Symmetry adapted orbital                   
+
+  Total number of basis functions:      13      13
+
+  Number of irreps:   4
+  Irrep :   A1        A2        B1        B2      
+  Norb  :      7         0         4         2
+|--------------------------------------------------|
+
+Total number of shells:        4
+ 
+Number of atoms:       3
+Number of basis functions:      13
+ 
+ 
+ ++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:COMPASS:C(2V)   
+  CHECKDATA:COMPASS:NATOM :        3
+  CHECKDATA:COMPASS:NBAS  :       13
+ ++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.01  S
+    Total system  time:          0.03  S
+    Total wall    time:          0.04  S
+ 
+    Current time   2026-12-23  12:23:14
+    End running module compass
+|******************************************************************************|
+ 
+$bdfopt
+$end
+tmpstdin  True
+npro is  1
+
+ BDF command:  /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/bin/bdfopt.x /tmp/run7334/runXX1.bdfopt.inp
+  BDF process        0 of        1 on Serial  
+ 
+|******************************************************************************|
+ 
+    Start running module bdfopt
+    Current time   2026-12-23  12:23:14
+ 
+|******************************************************************************|
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.209404     8.00    1     0     1     4   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     1     2   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+ 
+ [bdfopt_input]
+ 
+BDFOPT - Electron computation method :  SCF
+ 
+ [bdfopt_input_prt]
+ 
+  Print Level (iprt)          =                     0
+  Solver                      =                     0
+  MaxCycle                    =                    50
+  TolGrad                     =  3.000000000000000E-004
+  TolEne                      =  1.000000000000000E-006
+  Number of Constraints       =                     0
+  Number of Frozen Atoms      =                     0
+  Opt Method (iopt)           =                     3
+  Coord System (icoord)       =                     0
+  Do Multistate? (imulti)     =                     0
+  Do Line Search? (iline)     =                     0
+  Initial trust radius       =  0.300000000000000     
+  DL-FIND lbfgs_mem          =                    -1
+  DL-FIND dump               =                     1
+  DL-FIND restart            =                    -1
+  DL-FIND maxene             =                    -1
+  DL-FIND maxdump            =                    -1
+  DL-FIND neb_climb_test     =  -1.00000000000000     
+  DL-FIND neb_freeze_test    =  -1.00000000000000     
+  Electron stucture calculation method : SCF  
+ 
+  Check parameter                     3
+ nvar=       9
+ nvar2=       0
+ nspec=       9
+ master=       1
+  Transfer DL-FIND parameter from BDF to DL-FIND kernel routine ...
+ nvar,nvar2                     9                     1
+ dl-find tolerance_e    :   0.00000100
+ dl-find tolerance      :   0.00030000
+
+***********************************************************************
+**                                                                   **
+**                       ---------------------                       **
+**                              DL-FIND                              **
+**                       Geometry Optimisation                       **
+**                       ---------------------                       **
+**                                                                   **
+**                 J. Kaestner, J.M. Carr, T.W. Keal,                **
+**                W. Thiel, A. Wander and P. Sherwood                **
+**                                                                   **
+**              J. Phys. Chem. A, 2009, 113 (43), 11856.             **
+**                                                                   **
+**   Please include this reference in published work using DL-FIND.  **
+**                                                                   **
+**               Copyright:  STFC Daresbury Laboratory               **
+**                           Revision: dl-find-snapshot-2026-11-19   **
+**                                                                   **
+***********************************************************************
+
+
+DL-FIND Report:
+===============
+Optimisation algorithm: L-BFGS
+Number of steps in L-BFGS memory ...............          9
+ 
+Step length: simple scaled
+Maximum step length ............................  3.000E-01
+Scaling step by ................................  1.000E+00
+ 
+Coordinate system: Cartesian coordinates
+ 
+Number of atoms ................................          3
+Number of input geometries .....................          1
+Variables to be optimised ......................          9
+Restart information is written every ...........          1 steps
+This run has not been restarted.
+Maximum number of steps ........................         50
+Maximum number of energy evaluations ...........     100000
+ 
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =1
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 1 >> run.out.tmp
+  Dispatch context                      2  (cycle                      1 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      2  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58580998
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000       -0.0109188959
+     2        0.0028567724       -0.0000000000        0.0054594480
+     3       -0.0028567724       -0.0000000000        0.0054594480
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.110812
+  H       -0.783976       0.000000      -0.443248
+  H        0.783976      -0.000000      -0.443248
+ State=  1
+ Energy=    -75.58580998
+ Gradient=
+  O        0.00000000       0.00000000      -0.01091890
+  H        0.00285677       0.00000000       0.00545945
+  H       -0.00285677       0.00000000       0.00545945
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.33333E-10
+Departure from rotational invariance:    0.51831E-18
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.48148E-34
+ 
+ Energy calculation finished, energy: -7.558580998E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.209404     8.00    1     0     1     4   E     15.9949
+  H       -1.481500     0.000000    -0.837616     1.00    2     0     1     2   E      1.0073
+  H        1.481500    -0.000000    -0.837616     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    1
+  Max grad  1.0919E-02 Target: 3.0000E-04 converged?   no component     3
+  RMS grad  4.6566E-03 Target: 2.0000E-04 converged?   no
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =2
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 2 >> run.out.tmp
+  Dispatch context                      3  (cycle                      2 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      3  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58592709
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000        0.0007012126
+     2       -0.0032842152       -0.0000000000       -0.0003506063
+     3        0.0032842152       -0.0000000000       -0.0003506063
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.119084
+  H       -0.786140       0.000000      -0.447384
+  H        0.786140      -0.000000      -0.447384
+ State=  1
+ Energy=    -75.58592709
+ Gradient=
+  O        0.00000000       0.00000000       0.00070121
+  H       -0.00328422       0.00000000      -0.00035061
+  H        0.00328422       0.00000000      -0.00035061
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.00000E+00
+Departure from rotational invariance:    0.59586E-18
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.48523E-34
+ 
+ Energy calculation finished, energy: -7.558592709E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.225036     8.00    1     0     1     4   E     15.9949
+  H       -1.485590     0.000000    -0.845433     1.00    2     0     1     2   E      1.0073
+  H        1.485590    -0.000000    -0.845433     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    2
+    Energy  1.1711E-04 Target: 1.0000E-06 converged?   no
+  Max step  1.5632E-02 Target: 1.2000E-03 converged?   no component     3
+  RMS step  6.6667E-03 Target: 8.0000E-04 converged?   no
+  Max grad  3.2842E-03 Target: 3.0000E-04 converged?   no component     4
+  RMS grad  1.5744E-03 Target: 2.0000E-04 converged?   no
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =3
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 3 >> run.out.tmp
+  Dispatch context                      4  (cycle                      3 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      4  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58594346
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000       -0.0005957306
+     2       -0.0018549170       -0.0000000000        0.0002978653
+     3        0.0018549170       -0.0000000000        0.0002978653
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.118955
+  H       -0.784457       0.000000      -0.447319
+  H        0.784457      -0.000000      -0.447319
+ State=  1
+ Energy=    -75.58594346
+ Gradient=
+  O        0.00000000       0.00000000      -0.00059573
+  H       -0.00185492       0.00000000       0.00029787
+  H        0.00185492       0.00000000       0.00029787
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.00000E+00
+Departure from rotational invariance:    0.33654E-18
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.73219E-34
+ 
+ Energy calculation finished, energy: -7.558594346E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.224793     8.00    1     0     1     4   E     15.9949
+  H       -1.482409     0.000000    -0.845311     1.00    2     0     1     2   E      1.0073
+  H        1.482409    -0.000000    -0.845311     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    3
+    Energy  1.6371E-05 Target: 1.0000E-06 converged?   no
+  Max step  3.1804E-03 Target: 1.2000E-03 converged?   no component     4
+  RMS step  1.5026E-03 Target: 8.0000E-04 converged?   no
+  Max grad  1.8549E-03 Target: 3.0000E-04 converged?   no component     4
+  RMS grad  9.0761E-04 Target: 2.0000E-04 converged?   no
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =4
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 4 >> run.out.tmp
+  Dispatch context                      5  (cycle                      4 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      5  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58595832
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000       -0.0008630297
+     2       -0.0000403330       -0.0000000000        0.0004315148
+     3        0.0000403330       -0.0000000000        0.0004315148
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.120549
+  H       -0.781229       0.000000      -0.448116
+  H        0.781229      -0.000000      -0.448116
+ State=  1
+ Energy=    -75.58595832
+ Gradient=
+  O        0.00000000       0.00000000      -0.00086303
+  H       -0.00004033       0.00000000       0.00043151
+  H        0.00004033       0.00000000       0.00043151
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.33333E-10
+Departure from rotational invariance:    0.73177E-20
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.15046E-35
+ 
+ Energy calculation finished, energy: -7.558595832E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.227805     8.00    1     0     1     4   E     15.9949
+  H       -1.476308     0.000000    -0.846817     1.00    2     0     1     2   E      1.0073
+  H        1.476308    -0.000000    -0.846817     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    4
+    Energy  1.4862E-05 Target: 1.0000E-06 converged?   no
+  Max step  6.1011E-03 Target: 1.2000E-03 converged?   no component     4
+  RMS step  3.1279E-03 Target: 8.0000E-04 converged?   no
+  Max grad  8.6303E-04 Target: 3.0000E-04 converged?   no component     3
+  RMS grad  3.5284E-04 Target: 2.0000E-04 converged?   no
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =5
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 5 >> run.out.tmp
+  Dispatch context                      6  (cycle                      5 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      6  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58595975
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000       -0.0000895685
+     2        0.0000333540       -0.0000000000        0.0000447843
+     3       -0.0000333540       -0.0000000000        0.0000447843
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.121600
+  H       -0.780472       0.000000      -0.448642
+  H        0.780472      -0.000000      -0.448642
+ State=  1
+ Energy=    -75.58595975
+ Gradient=
+  O        0.00000000       0.00000000      -0.00008957
+  H        0.00003335       0.00000000       0.00004478
+  H       -0.00003335       0.00000000       0.00004478
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.33333E-10
+Departure from rotational invariance:    0.60515E-20
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.37616E-36
+ 
+ Energy calculation finished, energy: -7.558595975E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.229792     8.00    1     0     1     4   E     15.9949
+  H       -1.474879     0.000000    -0.847810     1.00    2     0     1     2   E      1.0073
+  H        1.474879    -0.000000    -0.847810     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    5
+    Energy  1.4305E-06 Target: 1.0000E-06 converged?   no
+  Max step  1.9869E-03 Target: 1.2000E-03 converged?   no component     3
+  RMS step  1.0545E-03 Target: 8.0000E-04 converged?   no
+  Max grad  8.9569E-05 Target: 3.0000E-04 converged?  yes component     3
+  RMS grad  3.9803E-05 Target: 2.0000E-04 converged?  yes
+ 
+ [dl_find_get_grad]
+ 
+ 
+ ### [bdf_single_point] ### nstate= 1
+ Optimizer context: image =-1 cycle =6
+ Allow rotation to standard orientation.
+ 
+Derivorder   1 1
+ BDFOPT run - details of gradient calculations will be written
+ into .out.tmp file.
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsinglepoint.py run T bd
+ fopt 1 -1 6 >> run.out.tmp
+  Dispatch context                      7  (cycle                      6 
+ ) via BDF_SINGLEPOINT_CONTEXT
+ BDFH5-CONTEXT: dispatched context                      7  archived (complete)
+  istatus                      0
+SYS.ARGV= run 1 bdfopt
+
+SUMMARY via Extractors:
+=======================
+job type = ['SCF', 'GRAD']
+
+
+### JOB TYPE =SCF###
+E_tot=-75.58595976
+Converge=YES
+
+### JOB TYPE =GRAD###
+     1        0.0000000000        0.0000000000       -0.0000007416
+     2        0.0000016208       -0.0000000000        0.0000003708
+     3       -0.0000016208       -0.0000000000        0.0000003708
+
+Final status: ierror=0
+
+Sparsing successfully, write files !
+ 
+  BDF COMMAND: 
+ /home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdf_extractor.py run 1 bdf
+ opt
+  istatus                      0
+ 
+|******************************************************************************|
+ Summary printing of molecular geometry and gradient for this step
+
+ Atom         Coord
+  O        0.000000      -0.000000       0.121677
+  H       -0.780462       0.000000      -0.448680
+  H        0.780462      -0.000000      -0.448680
+ State=  1
+ Energy=    -75.58595976
+ Gradient=
+  O        0.00000000       0.00000000      -0.00000074
+  H        0.00000162       0.00000000       0.00000037
+  H       -0.00000162       0.00000000       0.00000037
+ 
+
+|******************************************************************************|
+ Projecting out translational and rotational components in gradient...
+ 
+ [bdfProjTransRot]
+ 
+Departure from translational invariance:    0.00000E+00
+Departure from rotational invariance:    0.29406E-21
+Departure from translational invariance, after projection:    0.00000E+00
+Departure from rotational invariance, after projection:    0.18367E-38
+ 
+ Energy calculation finished, energy: -7.558595976E+01
+ dl-find put coord                     0
+
+|-------------------------------------------------------------------------------------------|
+
+ Atom           Cartcoord(Bohr)                 Charge Basis Auxbas Uatom Nstab Alink  Mass
+  O        0.000000    -0.000000     0.229937     8.00    1     0     1     4   E     15.9949
+  H       -1.474859     0.000000    -0.847883     1.00    2     0     1     2   E      1.0073
+  H        1.474859    -0.000000    -0.847883     1.00    2     0     0     0   E      1.0073
+ 
+|--------------------------------------------------------------------------------------------|
+
+Testing convergence  in cycle    6
+    Energy  9.2560E-09 Target: 1.0000E-06 converged?  yes
+  Max step  1.4544E-04 Target: 1.2000E-03 converged?  yes component     3
+  RMS step  6.0072E-05 Target: 8.0000E-04 converged?  yes
+  Max grad  1.6208E-06 Target: 3.0000E-04 converged?  yes component     4
+  RMS grad  8.2185E-07 Target: 2.0000E-04 converged?  yes
+Convergence reached
+
+ Optimisation converged
+ ----------------------
+ Final converged energy:     -75.585959758097
+
+
+DL-FIND Report:
+===============
+Optimisation algorithm: L-BFGS
+Number of steps in L-BFGS memory ...............          9
+ 
+Step length: simple scaled
+Maximum step length ............................  3.000E-01
+Scaling step by ................................  1.000E+00
+ 
+Coordinate system: Cartesian coordinates
+ 
+Number of atoms ................................          3
+Number of input geometries .....................          1
+Variables to be optimised ......................          9
+Restart information is written every ...........          1 steps
+This run has not been restarted.
+Number of energy evaluations on this processor .          6
+Number of steps ................................          6
+Number of accepted steps / line searches .......          6
+ 
+
+Timing report
+=============
+Module                                      CPU time            Wall clock time
+Total .................................     0.044 (100.00%)     4.618 (100.00%) seconds
+Energy and Gradient ...................     0.033 ( 75.18%)     4.606 ( 99.75%) seconds
+Step direction ........................     0.000 (  0.07%)     0.000 (  0.00%) seconds
+Coordinate transformation .............     0.000 (  0.11%)     0.000 (  0.00%) seconds
+Checkpoint file I/O ...................     0.001 (  2.26%)     0.001 (  0.03%) seconds
+XYZ-file I/O ..........................     0.000 (  0.01%)     0.000 (  0.00%) seconds
+Maximum memory usage ........................... 2.2891E+00 kB
+ DL-FIND COMPLETED
+ 
+Warning: since some gradients (especially DFT gradients) are inherently
+         numerically unstable, we only require that the result agrees to
+         the 4th digit, which is enough for geometry optimizations.
+++++++++  DATA CHECK +++++++++++++++++++++++++++++++++
+  CHECKDATA:BDFOPT:OPTGEOM:           0.0000           0.0000           0.2299
+  CHECKDATA:BDFOPT:OPTGEOM:          -1.4749           0.0000          -0.8479
+  CHECKDATA:BDFOPT:OPTGEOM:           1.4749           0.0000          -0.8479
+++++++++++ END DATA CHECK ++++++++++++++++++++++++++++
+ 
+|******************************************************************************|
+ 
+    Total cpu     time:          0.04  S
+    Total system  time:          0.00  S
+    Total wall    time:          4.62  S
+ 
+    Current time   2026-12-23  12:23:19
+    End running module bdfopt
+|******************************************************************************|
+ 
+/tmp/run7334 /home/bsuo/work/bdfherm-wp1fix/optgrad
+ Warning! Removing scratch files. If you would like to keep scratch files for restaring. Please use -keeptmpdir
+Total wall time           4.97 Seconds
+You should check your OUTFILE name, neither .bdflog or .bdfout!
+/home/bsuo/work/bdf-pkg-full/build/bdf-pkg-full/sbin/bdfsummary.py\bdf_summary\\RHF/3-21G\\0,1\\O,0.0000000000,-0.0000000000,0.2299369747\H,-1.4748592192,0.0000000000,-0.8478828745\H,1.4748592192,-0.0000000000,-0.8478828745\\RHF=GEOM\\
+Congratulations! BDF normal termination

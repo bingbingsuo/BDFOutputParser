@@ -3,6 +3,8 @@
 提供各类 BDF 输出文本样本，覆盖所有主要计算类型。
 """
 
+from pathlib import Path
+
 import pytest
 
 from bdf_output_parser import BDFOutputParser
@@ -254,3 +256,22 @@ def optfreq_output():
 @pytest.fixture
 def parser():
     return BDFOutputParser()
+
+
+# =============================================================================
+# WP1 真实计算 fixture 目录 (optgrad / freq)
+# =============================================================================
+
+WP1_FIXTURES = Path(__file__).parent / "fixtures" / "wp1"
+
+
+def wp1_text(category: str, filename: str) -> str:
+    """读取 WP1 真实 fixture 文件文本。"""
+    return (WP1_FIXTURES / category / filename).read_text(
+        encoding="utf-8", errors="ignore"
+    )
+
+
+@pytest.fixture
+def wp1_dir():
+    return WP1_FIXTURES
