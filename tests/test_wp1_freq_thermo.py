@@ -1,6 +1,6 @@
 """WP1 三件套之三 — freq/thermo 校准解析，对真实 fixture 数值断言。
 
-数据源: tests/fixtures/wp1/freq/drv.log (H2O/cc-pvQZ RHF，UniMoVib
+数据源: tests/fixtures/wp1/freq/drv.log (H2O/3-21G RHF，UniMoVib
 频率表 + Thermal Contributions to Energies 区段)。
 对照原文: 频率 1764.0437/3889.6628/4040.3039 cm^-1，
 ZPE 0.022085 Hartree，Sum of electronic and Gibbs = -75.581340。

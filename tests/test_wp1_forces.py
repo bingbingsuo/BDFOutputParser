@@ -1,7 +1,7 @@
 """WP1 三件套之一 — forces (梯度/力) 解析，对真实 fixture 数值断言。
 
 数据源: tests/fixtures/wp1/{optgrad,freq} 的 run.egrad1 / run.pes1 /
-run.out.tmp / drv.log (H2O/cc-pvQZ RHF)。
+run.out.tmp / drv.log (H2O/3-21G RHF)。
 """
 
 from __future__ import annotations
