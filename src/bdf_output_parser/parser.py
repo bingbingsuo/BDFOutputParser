@@ -1425,24 +1425,114 @@ class BDFOutputParser:
         blocks: list[TDDFTBlock] = []
         for position, match in enumerate(module_matches):
             end = module_matches[position + 1].start() if position + 1 < len(module_matches) else len(content)
-            blocks.extend(self._extract_tddft_section(
-                content[match.start():end], content.count("\n", 0, match.start()),
-            ))
+            module_content = content[match.start():end]
+            header = self._read_tddft_module_header(content, match.start(), module_content)
+            module_blocks = self._extract_tddft_section(
+                module_content, content.count("\n", 0, match.start()),
+                module_isf=header.get("isf"),
+                module_nfiles=header.get("nfiles"),
+                module_isoc=header.get("isoc"),
+            )
+            for block in module_blocks:
+                if block.spectrum_type == "soc_si":
+                    if block.nfiles is None and header.get("nfiles") is not None:
+                        block.nfiles = header["nfiles"]
+                    if block.isoc is None and header.get("isoc") is not None:
+                        block.isoc = header["isoc"]
+            blocks.extend(module_blocks)
         self._sort_tddft_blocks([block for block in blocks if block.spectrum_type == "spin_free"])
         return blocks
 
-    def _extract_tddft_section(self, content: str, line_offset: int = 0) -> list[TDDFTBlock]:
+    @staticmethod
+    def _read_tddft_module_header(content: str, module_start: int, module_content: str) -> dict[str, Optional[int]]:
+        """读取单个 'Start running module tddft' 模块的 $TDDFT 头部值。
+
+        优先级：模块切片内带 '=' 的打印（[method] 的 "isf= 0"、
+        "Open: tdinfo1 ... isf= 0 itda= 0"）> 模块启动前紧邻的
+        $tddft 输入回显（"isf" 换行 "1" 的 keyword/value 形态）。
+        注意不能像旧逻辑那样在整块切片里取 *最后一个* isf 匹配——
+        那会命中下一个模块的 $tddft 输入回显（isf=0 模块被误读成 1）。
+        """
+        header: dict[str, Optional[int]] = {"isf": None, "nfiles": None, "isoc": None}
+        for key, pattern in (
+            ("isf", P.TDDFT_MODULE_ISF),
+            ("nfiles", P.TDDFT_MODULE_NFILES),
+            ("isoc", P.TDDFT_MODULE_ISOC),
+        ):
+            m = pattern.search(module_content)
+            if m:
+                header[key] = int(m.group(1))
+        if all(v is not None for v in header.values()):
+            return header
+
+        # 兜底：模块启动前 ~40 行内的最后一个 $tddft...$end 输入回显段
+        window_start = max(0, module_start - 4000)
+        window = content[window_start:module_start]
+        segments = list(re.finditer(r'\$tddft\b(.*?)\$end', window, re.DOTALL | re.IGNORECASE))
+        if segments:
+            segment = segments[-1]
+            if window.count("\n", segment.end()) <= 60:
+                for line in segment.group(1).splitlines():
+                    token = line.strip().lower()
+                    nxt = None
+                    if token in header and header[token] is None:
+                        idx = segment.group(1).splitlines().index(line)
+                        follow = segment.group(1).splitlines()
+                        if idx + 1 < len(follow):
+                            try:
+                                nxt = int(follow[idx + 1].strip())
+                            except ValueError:
+                                nxt = None
+                        if nxt is not None:
+                            header[token] = nxt
+        return header
+
+    def _extract_tddft_section(
+        self,
+        content: str,
+        line_offset: int = 0,
+        module_isf: Optional[int] = None,
+        module_nfiles: Optional[int] = None,
+        module_isoc: Optional[int] = None,
+    ) -> list[TDDFTBlock]:
         soc_section = P.TDDFT_SOC_SECTION.search(content)
         if soc_section:
             states = self._parse_tddft_soc_format(content, line_offset)
-            return [TDDFTBlock(spectrum_type="soc_si", states=states)] if states else []
+            soc_me = self._parse_tddft_socme(content, line_offset)
+            if states or soc_me.pairs:
+                return [TDDFTBlock(
+                    spectrum_type="soc_si",
+                    states=states,
+                    isoc=module_isoc,
+                    nfiles=module_nfiles,
+                    soc_me_pairs=soc_me.pairs,
+                    soc_me_sf_states=soc_me.sf_states,
+                    soc_me_sf_pairs=soc_me.sf_pairs,
+                )]
+            return []
+
+        # isoc=3（只出 [tddft_soc_matsoc] 矩阵元、不做 SOC-SI 对角化）：
+        # 无 "List of SOC-SI results" 表，但矩阵元表本身要成块输出。
+        soc_me_only = self._parse_tddft_socme(content, line_offset)
+        if soc_me_only.pairs:
+            return [TDDFTBlock(
+                spectrum_type="soc_si",
+                states=[],
+                isoc=module_isoc,
+                nfiles=module_nfiles,
+                soc_me_pairs=soc_me_only.pairs,
+                soc_me_sf_states=soc_me_only.sf_states,
+                soc_me_sf_pairs=soc_me_only.sf_pairs,
+            )]
 
         # 详细格式优先: "No. 1 w= ... a.u. f= ... Ova= ..."
         detail_states = self._parse_tddft_detail_format(content, line_offset)
         if detail_states:
             self._sort_and_label(detail_states)
+            isf = module_isf if module_isf is not None else \
+                self._find_int_before(content, len(content), P.TDDFT_ISF)
             return [TDDFTBlock(
-                isf=self._find_int_before(content, len(content), P.TDDFT_ISF),
+                isf=isf,
                 ialda=self._find_int_before(content, len(content), P.TDDFT_IALDA),
                 itda=self._find_int_before(content, len(content), P.TDDFT_ITDA),
                 states=detail_states,
@@ -1470,8 +1560,22 @@ class BDFOutputParser:
             end = spin_matches[idx + 1].start() if idx + 1 < len(spin_matches) else len(content)
             block = content[start:end]
 
-            # 提取 isf（在当前块或之前回溯）
-            isf = self._find_int_before(content, start, P.TDDFT_ISF)
+            # 提取 isf：优先取当前 Spin-change 标记行自身的 "isf= N"（BDF 真实
+            # 打印形态），否则在标记前回溯最近一次 isf（兼容 isf 独立成行的
+            # 打印形态），最后退回模块级 isf。注意不能在整个块内向前搜——
+            # 会命中下一个 block 的 isf 头部。
+            line_end = content.find("\n", start)
+            marker_line = content[start:line_end] if line_end != -1 else content[start:]
+            in_block_isf = P.TDDFT_ISF.search(marker_line)
+            if in_block_isf:
+                try:
+                    isf = int(in_block_isf.group(1))
+                except ValueError:
+                    isf = None
+            else:
+                isf = self._find_int_before(content, start, P.TDDFT_ISF)
+            if isf is None:
+                isf = module_isf
             ialda = self._find_int_before(content, start, P.TDDFT_IALDA)
             itda = self._find_int_before(content, start, P.TDDFT_ITDA)
 
@@ -1697,6 +1801,26 @@ class BDFOutputParser:
                 BDFOutputParser._set_excited_state_sources(
                     state, line, line_number, "List of SOC-SI results", "TDDFT_SOC_ROW: ExEnergies/eV",
                 )
+                # Esf / dE 列（tddft_soc_subs.F90 / tddft_soc_closed.F90 行格式的 3f10.4）
+                if match.group("esf") is not None:
+                    state.soc_esf_ev = float(match.group("esf").replace("D", "E").replace("d", "e"))
+                if match.group("de") is not None:
+                    state.soc_de_ev = float(match.group("de").replace("D", "E").replace("d", "e"))
+                # 自旋特征标签：nosym "Spin: |S+,1>"；闭壳层 labspin "|Gs>"/"|Tx>"
+                spin_tag = P.TDDFT_SOC_SPIN_TAG.search(line)
+                if spin_tag:
+                    state.soc_spin_character = spin_tag.group("label")
+                    if spin_tag.group("component") is not None:
+                        state.soc_spin_component = int(spin_tag.group("component"))
+                percent_tag = P.TDDFT_SOC_PERCENT_TAG.search(line)
+                if percent_tag:
+                    state.soc_contribution_percent = float(percent_tag.group("percent"))
+                # 主导 spin-free 态对序号与空间对称性（nosym 格式 "1-th   A2"）
+                pair_tag = P.TDDFT_SOC_PAIR_TAG.search(line)
+                if pair_tag:
+                    state.soc_sf_pair_index = int(pair_tag.group("pair"))
+                    if state.symmetry is None:
+                        state.symmetry = pair_tag.group("symmetry")
                 if match.group("splitting") is not None and "(cm^-1)" in header.group():
                     state.soc_splitting = float(match.group("splitting").replace("D", "E").replace("d", "e"))
                     state.field_sources["soc_splitting"] = ExcitedStateFieldSource(
@@ -1708,6 +1832,72 @@ class BDFOutputParser:
             except (ValueError, IndexError):
                 continue
         return states
+
+    @staticmethod
+    def _parse_tddft_socme(content: str, line_offset: int = 0):
+        """解析 [tddft_soc_matsoc] 显式 SOC 矩阵元表。
+
+        打印点：tddft_soc_subs.F90 ``tddft_soc_matsoc``（isoc=2 在 SOC-SI
+        对角化之前、isoc=3 时为唯一产出）。返回一个轻量命名元组
+        (pairs, sf_states, sf_pairs)，供 TDDFTBlock 挂载。
+        """
+        from .models import SOCMEElement, SOCMEPair
+        from collections import namedtuple
+        SocMEParse = namedtuple("SocMEParse", ["pairs", "sf_states", "sf_pairs"])
+
+        section_match = P.TDDFT_SOCME_SECTION.search(content)
+        if section_match is None:
+            return SocMEParse(pairs=[], sf_states=None, sf_pairs=None)
+
+        sf_states = None
+        sf_pairs = None
+        sf_states_m = P.TDDFT_SOCME_SF_STATES.search(content, section_match.end())
+        if sf_states_m:
+            sf_states = int(sf_states_m.group(1))
+        sf_pairs_m = P.TDDFT_SOCME_SF_PAIRS.search(content, section_match.end())
+        if sf_pairs_m:
+            sf_pairs = int(sf_pairs_m.group(1))
+
+        pairs: list[SOCMEPair] = []
+        current: Optional[SOCMEPair] = None
+        first_line = line_offset + content.count("\n", 0, section_match.end()) + 1
+        for line_number, line in enumerate(content[section_match.end():].splitlines(), start=first_line):
+            pair_match = P.TDDFT_SOCME_PAIR.search(line)
+            if pair_match:
+                current = SOCMEPair(
+                    pair_index=int(pair_match.group("pair")),
+                    bra_file=int(pair_match.group("bra_file")),
+                    bra_irrep=int(pair_match.group("bra_irrep")),
+                    bra_state=int(pair_match.group("bra_state")),
+                    ket_file=int(pair_match.group("ket_file")),
+                    ket_irrep=int(pair_match.group("ket_irrep")),
+                    ket_state=int(pair_match.group("ket_state")),
+                    dim_bra=int(pair_match.group("dim_bra")),
+                    dim_ket=int(pair_match.group("dim_ket")),
+                )
+                pairs.append(current)
+                continue
+            if current is None:
+                continue
+            stripped = line.strip()
+            if stripped.startswith('['):
+                # 进入下一个区段（如 [tddft_soc_diag]）——矩阵元表结束
+                current = None
+                continue
+            row_match = P.TDDFT_SOCME_ROW.match(line)
+            if row_match:
+                try:
+                    current.elements.append(SOCMEElement(
+                        mi=float(row_match.group("mi")),
+                        mj=float(row_match.group("mj")),
+                        re_au=float(row_match.group("re_au").replace("D", "E").replace("d", "e")),
+                        re_cm1=float(row_match.group("re_cm1").replace("D", "E").replace("d", "e")),
+                        im_au=float(row_match.group("im_au").replace("D", "E").replace("d", "e")),
+                        im_cm1=float(row_match.group("im_cm1").replace("D", "E").replace("d", "e")),
+                    ))
+                except (ValueError, IndexError):
+                    continue
+        return SocMEParse(pairs=pairs, sf_states=sf_states, sf_pairs=sf_pairs)
 
     @staticmethod
     def _parse_tddft_alt_format(block: str, line_offset: int = 0) -> list[ExcitedState]:

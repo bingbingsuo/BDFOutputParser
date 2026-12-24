@@ -202,6 +202,40 @@ class ExcitedStateFieldSource(BaseModel):
     note: Optional[str] = None
 
 
+class SOCMEElement(BaseModel):
+    """[tddft_soc_matsoc] 显式 SOC 矩阵元表中单个 (mi, mj) 分量。
+
+    数值来自 tddft_soc_subs.F90 tddft_soc_matsoc_single 的
+    ``(x,2f5.1,4F18.10)`` 行：Re[Hso](au)、Re[Hso](cm^-1)、
+    Im[Hso](au)、Im[Hso](cm^-1)。
+    """
+    mi: float                      # bra 磁量子数（mi - s1，f5.1）
+    mj: float                      # ket 磁量子数（mj - s2，f5.1）
+    re_au: float                   # Re<Hso> (a.u.)
+    re_cm1: float                  # Re<Hso> (cm^-1)
+    im_au: Optional[float] = None  # Im<Hso> (a.u.)
+    im_cm1: Optional[float] = None # Im<Hso> (cm^-1)
+
+
+class SOCMEPair(BaseModel):
+    """[tddft_soc_matsoc] 一个 spin-free 态对 <bra|Hso|ket> 的显式矩阵元表。
+
+    bra/ket 索引来自 ``SocPairNo. = N   SOCmat = < f i s |Hso| f' i' s' >  Dim = d d'``
+    （tddft_soc_subs.F90 tddft_soc_matsoc_single）；bra 文件号为 0 表示
+    基态（ifgs=1 时的 <s0|Hso|s*> 对）。
+    """
+    pair_index: int                    # SocPairNo.（从 1 起）
+    bra_file: Optional[int] = None     # bra 所在 TDDFT 文件号（0=基态）
+    bra_irrep: Optional[int] = None    # bra 不可约表示序号
+    bra_state: Optional[int] = None    # bra 态序号
+    ket_file: Optional[int] = None     # ket 所在 TDDFT 文件号（0=基态）
+    ket_irrep: Optional[int] = None    # ket 不可约表示序号
+    ket_state: Optional[int] = None    # ket 态序号
+    dim_bra: Optional[int] = None      # bra 自旋维度（props_ndeg）
+    dim_ket: Optional[int] = None      # ket 自旋维度（props_ndeg）
+    elements: list[SOCMEElement] = []  # (mi, mj) 分量列表
+
+
 class ExcitedState(BaseModel):
     """单个 TDDFT 激发态"""
     index: int
@@ -219,6 +253,13 @@ class ExcitedState(BaseModel):
     ova: Optional[float] = None               # 绝对重叠积分 (0=CT, 1=local)
     cv_transitions: list[CVTransition] = []    # 组态矢量跃迁列表
     label: str = ""                            # 全局排序标签: S1/S2/T1/T2
+    # --- SOC-SI 表 (*** List of SOC-SI results ***) 专有列 ---
+    soc_spin_character: Optional[str] = None   # 自旋特征标签: Gs/So/S+/S-（闭壳层格式为 |Gs> 等）
+    soc_spin_component: Optional[int] = None   # |X,n> 中的 n（磁分量序号；闭壳层格式无此列）
+    soc_contribution_percent: Optional[float] = None  # 主成分贡献百分比 (%)
+    soc_sf_pair_index: Optional[int] = None    # 主导 spin-free 态对序号（"N-th" 列）
+    soc_esf_ev: Optional[float] = None         # Esf 列：主导 spin-free 母体能量 (eV)
+    soc_de_ev: Optional[float] = None          # dE 列：E_SOC - Esf (eV)
 
 
 class TDDFTBlock(BaseModel):
@@ -230,6 +271,12 @@ class TDDFTBlock(BaseModel):
     method: Optional[str] = None
     spectrum_type: Literal["spin_free", "soc_si"] = "spin_free"
     states: list[ExcitedState] = []
+    # --- SOC 模块 ($tddft isoc=2/3) 头部与 [tddft_soc_matsoc] 显式矩阵元 ---
+    isoc: Optional[int] = None                 # $tddft 模块 isoc 值（2=SOC-SI 对角化, 3=仅矩阵元）
+    nfiles: Optional[int] = None               # $tddft 模块 nfiles 值（spin-free 文件数）
+    soc_me_pairs: list[SOCMEPair] = []         # [tddft_soc_matsoc] 显式矩阵元表（isoc=3 时是唯一产出）
+    soc_me_sf_states: Optional[int] = None     # "No. of spin-free states"
+    soc_me_sf_pairs: Optional[int] = None      # "No. of spin-free pairs"
 
 
 class OptimizationData(BaseModel):

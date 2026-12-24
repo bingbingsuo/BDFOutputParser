@@ -5,6 +5,7 @@
 > 关键量注册表的唯一权威清单在此维护，PR 审阅变更，禁止散落副本。
 > **维护者**：bdfherm（随 A 线执行池）；B 类迁移优先级变更须 task book 关联单确认。
 > **v1.1（2026-12-23，pending#41 D1 裁决落地，路径②阶段1盘点+阶段2实施实证修订）**：B 类清单两格改判——energy 非"仅文本"（非嵌套 Fortran 写出健康，真缺口=嵌套链子进程）；gradient 已有健康权威通道（父侧 read-site 镜像）。freq 写路径实存+触发修复已落地（F2a）。
+> **依据实证**：矩阵逐格证据来源 `WP2_H5_REPORT.md`（H5 写出侧盘点）与 `WP1_REPORT.md`（文本侧解析三人组），仓根可查；fixture 实测样例行号随变更登记于本文件对应格。
 
 ## 一、权威分层声明（parser 策略 = `AUTHORITY_POLICY = "hdf5-first-text-fallback"`）
 
@@ -22,7 +23,7 @@
 | 类 | 定义 | 量 | 实证状态 |
 |---|---|---|---|
 | **A 双覆盖** | 文本+H5 两侧均有 | geometry（多帧+current 别名）；orbitals（punch+H5 latest_scf 双侧） | 双通道逐值一致（WP2 互证 9/9，判据 5e-7 = F12.6 半 ulp） |
-| **B 仅文本待入 H5**（治理主战场，按 A 线消费需求 opt/freq/TS/IRC 排序） | 文本侧实存，H5 侧 ABSENT | ① energy（**嵌套链缺口，v1.1 改判见下**）、③ hessian、⑤ thermo、⑥ TDDFT 激发量（写路径实存、触发态待验）、⑦ 溶剂激发态量、⑧ IRC 中间量（无实证 fixture，推断仅文本，待盘点） | hessian/thermo=**真新建面**（source/ 树与 UniMoVib 库内均无任何 H5 写路径）；scf/energy、optimization、frequency、tddft 四类在 v1 所据 fixture `run.bdfh5` 中 `/results` ABSENT 系**嵌套链 harness 形态伪象**（见改判①②） |
+| **B 仅文本待入 H5**（治理主战场，按 A 线消费需求 opt/freq/TS/IRC 排序） | 文本侧实存，H5 侧 ABSENT | ① energy（**嵌套链缺口，v1.1 改判见下**）、③ hessian、⑤ thermo、⑥ TDDFT 激发量（写路径实存、触发态待验；pending#44 补齐 `[tddft_soc_matsoc]`/SOCME 显式矩阵元表与 SOC-SI 81 态表结构化字段，文本侧新覆盖面）、⑦ 溶剂激发态量、⑧ IRC 中间量（无实证 fixture，推断仅文本，待盘点） | hessian/thermo=**真新建面**（source/ 树与 UniMoVib 库内均无任何 H5 写路径）；scf/energy、optimization、frequency、tddft 四类在 v1 所据 fixture `run.bdfh5` 中 `/results` ABSENT 系**嵌套链 harness 形态伪象**（见改判①②） |
 | **C 仅展示** | 声明不机读 | irrep 标签等 | 结构性不进注册表 |
 
 **v1.1 改判（阶段1盘点实证，两处推翻 v1 口径）**：

@@ -1,0 +1,44 @@
+$tddft
+isoc
+3
+ifgs
+1
+$end
+tmpstdin  True
+npro is  1
+
+|******************************************************************************|
+ 
+    Start running module tddft
+    Current time   2026-12-24  09:19:28
+ 
+|******************************************************************************|
+ 
+ [tddft_soc_matsoc]
+
+ No. of spin-free states =  5
+ No. of spin-free pairs  =  4
+  ipair =     1 :    0   0   0    1   1   1
+  ipair =     2 :    1   1   1    1   1   1
+  ipair =     3 :    1   1   1    2   1   1
+  ipair =     4 :    2   1   1    2   1   1
+ Print selected matrix elements of [Hsoc] 
+
+  SocPairNo. =    1   SOCmat = <  0  0  0 |Hso|  1  1  1 >    Dim =    1    1
+   mi/mj          ReHso(au)       cm^-1               ImHso(au)       cm^-1
+   0.0  0.5            0.0001230000          0.0269900000          0.0000000000          0.0000000000
+
+  SocPairNo. =    2   SOCmat = <  1  1  1 |Hso|  1  1  1 >    Dim =    1    1
+   mi/mj          ReHso(au)       cm^-1               ImHso(au)       cm^-1
+   0.5  0.5            0.0000000000          0.0000000000          0.0004560000          0.1001000000
+  -0.5  0.5            0.0000000000          0.0000000000         -0.0004560000         -0.1001000000
+
+  SocPairNo. =    3   SOCmat = <  1  1  1 |Hso|  2  1  1 >    Dim =    1    1
+   mi/mj          ReHso(au)       cm^-1               ImHso(au)       cm^-1
+   0.5  0.5           -0.0007890000         -0.1731800000          0.0000000000          0.0000000000
+
+  SocPairNo. =    4   SOCmat = <  2  1  1 |Hso|  2  1  1 >    Dim =    1    1
+   mi/mj          ReHso(au)       cm^-1               ImHso(au)       cm^-1
+   0.5  0.5            0.0000120000          0.0026300000          0.0000000000          0.0000000000
+
+    End running module tddft

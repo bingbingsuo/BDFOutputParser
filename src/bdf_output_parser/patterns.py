@@ -201,6 +201,11 @@ TDDFT_ISF = re.compile(r'isf\s*=?\s*([+-]?\d+)', re.IGNORECASE)
 TDDFT_IALDA = re.compile(r'ialda\s*=?\s*([+-]?\d+)', re.IGNORECASE)
 TDDFT_ITDA = re.compile(r'itda\s*=?\s*(\d+)', re.IGNORECASE)
 TDDFT_MODULE_START = re.compile(r'^.*Start running module\s+tddft\s*$', re.IGNORECASE | re.MULTILINE)
+# 模块头部读取专用：必须带 '='，避免命中相邻模块 "$tddft" 输入回显的
+# "isf\n1" keyword/value 形态（isf=0 模块被误读成 isf=1 的根因）。
+TDDFT_MODULE_ISF = re.compile(r'\bisf\s*=\s*([+-]?\d+)', re.IGNORECASE)
+TDDFT_MODULE_NFILES = re.compile(r'\bnfiles\s*=\s*(\d+)', re.IGNORECASE)
+TDDFT_MODULE_ISOC = re.compile(r'\bisoc\s*=\s*(\d+)', re.IGNORECASE)
 TDDFT_SOC_SECTION = re.compile(r'\*+\s*List of SOC-SI results\s*\*+', re.IGNORECASE)
 TDDFT_SOC_HEADER = re.compile(r'^\s*No\.\s+(?:ExSym\s+)?ExEnergies[^\n]*$', re.MULTILINE)
 _TDDFT_FLOAT = r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][-+]?\d+)?'
@@ -208,9 +213,40 @@ TDDFT_OSCILLATOR = re.compile(rf'\bf=\s*({_TDDFT_FLOAT})(?=\s|$)', re.IGNORECASE
 TDDFT_SOC_ROW = re.compile(
     rf'^\s*(?P<index>\d+)\s+(?:\d+\s+(?P<symmetry>\S+)\s+)?'
     rf'(?P<energy>{_TDDFT_FLOAT})\s+eV\s+.+?\s+'
-    rf'{_TDDFT_FLOAT}\s+{_TDDFT_FLOAT}\s+{_TDDFT_FLOAT}'
+    rf'(?P<esf>{_TDDFT_FLOAT})\s+(?P<de>{_TDDFT_FLOAT})\s+(?P<eex>{_TDDFT_FLOAT})'
     rf'(?:\s+(?P<splitting>{_TDDFT_FLOAT}))?\s*$',
     re.IGNORECASE,
+)
+# SOC-SI 行的自旋特征标签：spin-flip/nosym 格式 "Spin: |S+,1>"，
+# 闭壳层格式 labspin "|Gs>"/"|So>"/"|Tx>" 等（tddft_soc_closed.F90 labspin 定义）。
+TDDFT_SOC_SPIN_TAG = re.compile(
+    r'\|\s*(?P<label>[A-Za-z][A-Za-z+-])\s*(?:,\s*(?P<component>\d+)\s*)?>'
+)
+# SOC-SI 行的主导 spin-free 态对序号与空间对称性（nosym 格式 "1-th   A2"）
+TDDFT_SOC_PAIR_TAG = re.compile(r'(?P<pair>\d+)\s*-th\s+(?P<symmetry>[A-Za-z]\S*)')
+# SOC-SI 行的主成分贡献百分比（行内第一个 "N.N%"）
+TDDFT_SOC_PERCENT_TAG = re.compile(r'(?P<percent>\d+(?:\.\d+)?)\s*%')
+
+# --- [tddft_soc_matsoc] 显式 SOC 矩阵元表（tddft_soc_subs.F90 tddft_soc_matsoc）---
+TDDFT_SOCME_SECTION = re.compile(r'\[\s*tddft_soc_matsoc\s*\]', re.IGNORECASE)
+TDDFT_SOCME_SF_STATES = re.compile(
+    r'No\.\s*of\s*spin-free\s*states\s*=\s*(\d+)', re.IGNORECASE)
+TDDFT_SOCME_SF_PAIRS = re.compile(
+    r'No\.\s*of\s*spin-free\s*pairs\s*=\s*(\d+)', re.IGNORECASE)
+# "  SocPairNo. =    1   SOCmat = <  0  0  0 |Hso|  1  1  1 >    Dim =    1    1"
+TDDFT_SOCME_PAIR = re.compile(
+    r'SocPairNo\.\s*=\s*(?P<pair>\d+)\s+SOCmat\s*=\s*<\s*'
+    rf'(?P<bra_file>-?\d+)\s+(?P<bra_irrep>-?\d+)\s+(?P<bra_state>-?\d+)'
+    r'\s*\|Hso\|\s*'
+    rf'(?P<ket_file>-?\d+)\s+(?P<ket_irrep>-?\d+)\s+(?P<ket_state>-?\d+)'
+    r'\s*>\s*Dim\s*=\s*(?P<dim_bra>\d+)\s+(?P<dim_ket>\d+)'
+)
+# "   0.0  0.0            0.0000000000          0.0000000000          0.0000000000          0.0000000000"
+# (x,2f5.1,4F18.10): mi, mj, Re(au), Re(cm^-1), Im(au), Im(cm^-1)
+TDDFT_SOCME_ROW = re.compile(
+    rf'^\s*(?P<mi>[-+]?\d+\.\d)\s+(?P<mj>[-+]?\d+\.\d)\s+'
+    rf'(?P<re_au>{_TDDFT_FLOAT})\s+(?P<re_cm1>{_TDDFT_FLOAT})\s+'
+    rf'(?P<im_au>{_TDDFT_FLOAT})\s+(?P<im_cm1>{_TDDFT_FLOAT})\s*$'
 )
 
 # =============================================================================
