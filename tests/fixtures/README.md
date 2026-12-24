@@ -75,3 +75,27 @@ CAM-B3LYP、sTDDFT、Breit–Pauli `hsoc 10`、`isoc 2`、`ifgs 0`。
 直接读取仓库夹具，不依赖远端文件、引擎安装或网络。
 来源行号针对实际送入 Parser 的夹具；完整日志的原始行号只在本说明中保存。
 正例与未知字段/真实零值断言见 `../test_solvent_excited_states.py`。
+
+
+## pending#44 新增夹具（2026-12-24，fix/socme-isf-20261224）
+
+### 真跑完整日志：`extadf1_h2co_tadf_soc_spinflip_b3lyp_3_21g.log`
+
+W1 激发态验证批次 EX-TADF-1 的真跑产物（H2CO TADF SOC spin-flip，
+B3LYP/3-21G，`hsoc 2` + 三段 `$tddft`：isf=0 / isf=1 / nfiles=2 isoc=2），
+原文复制自运行工件目录 `artifacts/EX-TADF-1/`，未做任何修改
+（完整日志，含时间戳与主机路径；测试只做结构断言，不比对环境信息）。
+覆盖：双 `$tddft` 模块 isf 头部读取（isf=0 模块 20 根单重态、isf=1 模块
+20 根三重态）、`*** List of SOC-SI results ***` 81 态表（Gs/S+/So 自旋
+特征、贡献百分比、N-th 态对序号、Esf/dE 列、(cm^-1) 分裂列）。
+
+### 合成样本：`socme_matsoc_isoc3.out`
+
+`[tddft_soc_matsoc]` 显式 SOC 矩阵元表的**合成样本**：逐字按
+`source/tddft_props/tddft_soc_subs.F90` `tddft_soc_matsoc` /
+`tddft_soc_matsoc_single` 的 write 格式构造（`SocPairNo. = N SOCmat =
+< f i s |Hso| f' i' s' > Dim = d d'` 头与 `(x,2f5.1,4F18.10)` 元素行，
+以及 `No. of spin-free states/pairs` 汇总行），外面包一层 `$tddft
+isoc 3` 输入回显 + `Start running module tddft` 以覆盖模块头部回显
+读取路径。仓库内暂无 isoc=3 真跑日志，不伪称真实运行；数值为格式
+保真用的占位值。
